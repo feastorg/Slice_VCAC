@@ -1458,6 +1458,7 @@
 		(property "Value" "24.9k"
 			(at 0 1.83 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "6f559b7a-e391-433b-8b82-246d26d34708")
 			(effects
 				(font
@@ -1887,6 +1888,7 @@
 		(property "Value" "24.9k"
 			(at 0 1.83 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "58f5bfe4-998f-400d-8f69-6c9a3e365f1c")
 			(effects
 				(font
@@ -2087,6 +2089,7 @@
 		(property "Value" "24.9k"
 			(at 0 1.83 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "9b5e8334-b681-426a-b062-7735f60e17f8")
 			(effects
 				(font
@@ -2615,6 +2618,7 @@
 		(property "Value" "24.9k"
 			(at 0 1.83 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "f77a6295-3353-4893-9d56-a11949690ace")
 			(effects
 				(font
@@ -2815,6 +2819,7 @@
 		(property "Value" "24.9k"
 			(at 0 1.83 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "533fa501-f665-4afd-bedf-51add2a13cb5")
 			(effects
 				(font
@@ -7615,13 +7620,13 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C17"
-			(at -2.45 0 90)
+			(at -2.3 0 90)
 			(layer "B.SilkS")
 			(uuid "280af4cb-93ec-4263-b2e2-29f23e766916")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 				(justify mirror)
 			)
@@ -9818,7 +9823,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R16"
-			(at 0.03 -3.68 90)
+			(at -2.4 0 180)
 			(layer "B.SilkS")
 			(uuid "f68443a1-8eb4-4732-9138-66c6685184c9")
 			(effects
@@ -14581,7 +14586,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R8"
-			(at -0.413 1.25 180)
+			(at 1.7975 1.7 90)
 			(layer "B.SilkS")
 			(uuid "dd664df1-b88e-4bdd-acec-6f8e9bc5524d")
 			(effects
@@ -15736,46 +15741,6 @@
 		)
 	)
 	(segment
-		(start 126.2 91.65)
-		(end 132.893 98.343)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "/ESTOP")
-		(uuid "2850671f-a2d8-4b68-a768-fdf43ada796d")
-	)
-	(segment
-		(start 126.2 91.05)
-		(end 126.2 91.65)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "/ESTOP")
-		(uuid "cee6263b-cf71-4636-bdfd-b22cb22b56eb")
-	)
-	(segment
-		(start 134.307 99.757)
-		(end 142.15 107.6)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "/ESTOP_IN")
-		(uuid "e73f09a6-7c14-4917-a159-b01ef2a661a5")
-	)
-	(segment
-		(start 142.15 107.6)
-		(end 142.61 107.6)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "/ESTOP_IN")
-		(uuid "f48ca923-ab5c-4f9d-85fb-4661074036c1")
-	)
-	(segment
-		(start 139.9 107.6)
-		(end 142.61 107.6)
-		(width 0.25)
-		(layer "B.Cu")
-		(net "/ESTOP_IN")
-		(uuid "59f78c7e-5f3e-422f-a799-e37a492bd500")
-	)
-	(segment
 		(start 164.48 83.55)
 		(end 164.48 82.48)
 		(width 0.5)
@@ -16437,6 +16402,30 @@
 		(layer "B.Cu")
 		(net "GND")
 		(uuid "ffa88d01-d7c5-414c-8e63-76ee8c53f0ac")
+	)
+	(segment
+		(start 134.307 99.757)
+		(end 142.15 107.6)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "/ESTOP_IN")
+		(uuid "e73f09a6-7c14-4917-a159-b01ef2a661a5")
+	)
+	(segment
+		(start 142.15 107.6)
+		(end 142.61 107.6)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "/ESTOP_IN")
+		(uuid "f48ca923-ab5c-4f9d-85fb-4661074036c1")
+	)
+	(segment
+		(start 139.9 107.6)
+		(end 142.61 107.6)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "/ESTOP_IN")
+		(uuid "59f78c7e-5f3e-422f-a799-e37a492bd500")
 	)
 	(segment
 		(start 126.2 93.59)
@@ -18137,6 +18126,22 @@
 		(layer "F.Cu")
 		(net "/Isolated AC Voltage Sensor1/AC_L3")
 		(uuid "c5375718-5587-450a-bec1-ab5410e80129")
+	)
+	(segment
+		(start 126.2 91.65)
+		(end 132.893 98.343)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "/ESTOP")
+		(uuid "2850671f-a2d8-4b68-a768-fdf43ada796d")
+	)
+	(segment
+		(start 126.2 91.05)
+		(end 126.2 91.65)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "/ESTOP")
+		(uuid "cee6263b-cf71-4636-bdfd-b22cb22b56eb")
 	)
 	(segment
 		(start 182.5 74.95)
