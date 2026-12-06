@@ -1,10 +1,10 @@
-# slice.yaml: BREAD Slice manifest, schema 2.0 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.0'
+# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.2'
 id: slice-vcac
 name: AC Voltage and Current Sensor
 summary: Isolated AC voltage (ZMPT101B) and non-invasive current (SCT-013) measurement slice.
 category: sensing
-status: concept
+status: development
 hardware:
   hw_gen_current: 3
   interface: SI1
