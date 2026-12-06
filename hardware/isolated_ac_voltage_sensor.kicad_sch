@@ -4,6 +4,12 @@
 	(generator_version "10.0")
 	(uuid "7f617814-20b7-4145-ad8c-7445e3088eb8")
 	(paper "A4")
+	(title_block
+		(title "BREAD Slice / AC Voltage and Current Sensor / SLC_VCAC")
+		(date "2026-11")
+		(rev "G3 r1")
+		(comment 1 "Voltage channel: resistor divider, ZMPT101B, LM358, MCP4161 gain")
+	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:LM358"
 			(pin_names
