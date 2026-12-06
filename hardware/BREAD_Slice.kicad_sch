@@ -4820,7 +4820,7 @@
 		)
 		(uuid "3b90ed2a-3dc9-45b3-a217-b6e61efe96a3")
 	)
-	(label "ESTOP"
+	(label "ESTOP_IN"
 		(at 16.51 133.35 0)
 		(effects
 			(font
@@ -8305,7 +8305,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 74.93 35.56 0)
+		(at 85.09 35.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8315,7 +8315,7 @@
 		(dnp no)
 		(uuid "1f85948e-a22f-4a85-9224-c55024bab113")
 		(property "Reference" "R22"
-			(at 77.47 34.29 0)
+			(at 87.63 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8326,7 +8326,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 77.47 36.83 0)
+			(at 87.63 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8337,7 +8337,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 74.93 35.56 0)
+			(at 85.09 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8348,7 +8348,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 74.93 35.56 0)
+			(at 85.09 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8359,7 +8359,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 74.93 35.56 0)
+			(at 85.09 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8384,20 +8384,9 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 69.85 31.75) (xy 74.93 31.75)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 0 132 132 1)
-		)
-		(uuid "e0bc3fdd-9915-483e-9712-43356e37c0b3")
-	)
 	(symbol
-		(lib_id "power:GND")
-		(at 74.93 39.37 0)
+		(lib_id "Device:R")
+		(at 77.47 31.75 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8405,30 +8394,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "45aa0915-582f-4a9a-a242-558fa7b31bd1")
-		(property "Reference" "#PWR022"
-			(at 74.93 39.37 0)
-			(hide yes)
+		(uuid "0ecc951a-8308-4034-9503-f8850b3a1eeb")
+		(property "Reference" "R23"
+			(at 77.47 29.21 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				
 			)
 		)
-		(property "Value" "GND"
-			(at 74.93 43.18 0)
+		(property "Value" "1k"
+			(at 77.47 34.29 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				
 			)
 		)
-		(property "Footprint" ""
-			(at 74.93 39.37 0)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 77.47 31.75 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8439,7 +8429,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 74.93 39.37 0)
+			(at 77.47 31.75 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8450,7 +8440,98 @@
 			)
 		)
 		(property "Description" ""
-			(at 74.93 39.37 0)
+			(at 77.47 31.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3433948c-4908-479f-a18e-e1c7904bcf79")
+		)
+		(pin "2"
+			(uuid "c629edb7-49f8-49fe-9dde-dc8fe285aa4c")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 68.58 31.75) (xy 73.66 31.75)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 132 132 1)
+		)
+		(uuid "e0bc3fdd-9915-483e-9712-43356e37c0b3")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 85.09 39.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "45aa0915-582f-4a9a-a242-558fa7b31bd1")
+		(property "Reference" "#PWR022"
+			(at 85.09 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 85.09 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 85.09 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 85.09 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8473,7 +8554,7 @@
 		)
 	)
 	(label "ESTOP"
-		(at 69.85 31.75 0)
+		(at 68.58 31.75 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8482,7 +8563,7 @@
 		)
 		(uuid "66236acd-519f-4e87-a534-454ac7d1c80d")
 	)
-	(text "E-stop pull-down: an open bus line\nreads LOW. No pull-up on the slice."
+	(text "E-stop: 1k in series, 100k pull-down on the Nano side,\nas the template. An open bus line reads LOW; no pull-up."
 		(exclude_from_sim no)
 		(at 68.58 48.26 0)
 		(effects
@@ -8492,6 +8573,27 @@
 			(justify left bottom)
 		)
 		(uuid "c4b92282-5650-4570-8f77-8da0d5cb4adb")
+	)
+	(wire
+		(pts
+			(xy 81.28 31.75) (xy 85.09 31.75)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 132 132 1)
+		)
+		(uuid "c2cec6de-65b0-4c1d-b54c-1d6195f6080c")
+	)
+	(label "ESTOP_IN"
+		(at 85.09 31.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "87089265-b693-4367-834a-3bf57398106a")
 	)
 	(sheet_instances
 		(path "/"
