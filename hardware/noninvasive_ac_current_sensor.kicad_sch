@@ -3990,7 +3990,7 @@
 				)
 			)
 		)
-		(property "Value" "0.47u"
+		(property "Value" "470n 25V X7R"
 			(at 171.45 77.216 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4168,7 +4168,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 39.116 93.472 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5482,7 +5482,7 @@
 				)
 			)
 		)
-		(property "Value" "68n"
+		(property "Value" "68n 50V X7R"
 			(at 137.16 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5741,7 +5741,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 175.26 136.652 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5903,7 +5903,7 @@
 				)
 			)
 		)
-		(property "Value" "0.47u"
+		(property "Value" "470n 25V X7R"
 			(at 97.79 73.406 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5983,7 +5983,7 @@
 				)
 			)
 		)
-		(property "Value" "68n"
+		(property "Value" "68n 50V X7R"
 			(at 63.5 87.63 90)
 			(show_name no)
 			(do_not_autoplace no)
