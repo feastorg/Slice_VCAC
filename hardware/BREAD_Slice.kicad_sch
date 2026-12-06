@@ -6707,7 +6707,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Screw_Terminal_01x02"
+		(property "Value" "SPT 2,5/ 2-H-5,0"
 			(at 154.432 77.4954 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6718,7 +6718,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_4Ucon:TerminalBlock_4Ucon_1x02_P3.50mm_Horizontal"
+		(property "Footprint" "KMLib_Connectors:1990973"
 			(at 152.4 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -6729,7 +6729,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.phoenixcontact.com/us/products/1990973"
 			(at 152.4 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -6740,7 +6740,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Phoenix Contact SPT 2,5/ 2-H-5,0 push-in PCB terminal block, 2 positions, 5.0 mm; 400 V (III/2), 250 V (III/3)"
+			(at 152.4 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1990973"
 			(at 152.4 80.01 0)
 			(hide yes)
 			(show_name no)

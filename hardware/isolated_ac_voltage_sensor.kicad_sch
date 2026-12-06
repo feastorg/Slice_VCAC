@@ -3358,6 +3358,56 @@
 		)
 		(uuid "ff8e387d-92a9-49a3-901c-72749fdcc2a8")
 	)
+	(label "AC_L1"
+		(at 243.84 81.28 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7905dd47-2db1-408e-acfd-f12543a2db7c")
+	)
+	(label "AC_L2"
+		(at 233.68 81.28 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "420e7bb7-8335-4ae5-9496-1292f454b94e")
+	)
+	(label "AC_L3"
+		(at 223.52 81.28 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3d885de6-9db3-4ad3-8bdd-ca52a04731f8")
+	)
+	(label "AC_L4"
+		(at 213.36 81.28 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7f31b376-f992-4baf-9be6-ad3aae8a8c9b")
+	)
+	(label "AC_L5"
+		(at 201.93 81.28 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8ca061a4-52fa-4715-b804-0875815a999f")
+	)
 	(label "VCC"
 		(at 59.69 123.19 270)
 		(effects

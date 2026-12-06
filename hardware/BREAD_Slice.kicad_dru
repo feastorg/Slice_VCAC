@@ -1,0 +1,41 @@
+(version 1)
+
+# Mains spacing for the voltage channel's primary side: J2, the R9-R13
+# divider and TR1 pins 1-2 (net class Mains, pattern
+# /Isolated AC Voltage Sensor1/AC_*). 250 V working voltage, pollution
+# degree 2, material group III, overvoltage category III. Values from
+# IEC 60664-1 as tabulated in TI SLUP421, "Demystifying clearance and
+# creepage distance for high-voltage end equipment" (2024):
+#   slide 15, Table F.1: <= 300 V line-to-neutral, OVC III -> 4.0 kV
+#   slide 16, Table F.2, PD2: 4.0 kV -> 3.0 mm, 6.0 kV -> 5.5 mm;
+#     reinforced insulation takes the next step up (6.0 kV)
+#   slide 17, Table F.4, group III, PD2: 1.25 mm at 63 V, 4.0 mm at
+#     400 V; a straight line between them gives 2.776 mm basic at
+#     250 V, x2 = 5.552 mm (5.55 mm) reinforced
+# The same figures as Slice_RLAY's mains rules.
+# The Mains net class sets 1.5 mm between the primary nets themselves
+# (functional insulation: AC_L to AC_N and across each divider
+# resistor).
+
+# Mains to SELV (GND, +5V, the bus, the Nano, TR1's secondary, the
+# current channel): reinforced. 5.6 mm covers both the 5.5 mm clearance
+# and the 5.55 mm creepage.
+(rule "mains to SELV clearance"
+	(condition "A.NetClass == 'Mains' && B.NetClass != 'Mains'")
+	(constraint clearance (min 5.6mm)))
+
+(rule "mains to SELV creepage"
+	(condition "A.NetClass == 'Mains' && B.NetClass != 'Mains'")
+	(constraint creepage (min 5.6mm)))
+
+# The board edge is SELV: what lies beyond it can be touched.
+(rule "mains to board edge"
+	(condition "A.NetClass == 'Mains'")
+	(constraint edge_clearance (min 5.6mm)))
+
+# Mounting holes: the screw head or standoff fills the 5 mm keep-out,
+# so mains copper stays 5.6 mm beyond it: 10.6 mm from the hole
+# centre, 8.1 mm from the 5 mm hole's edge.
+(rule "mains to mounting holes"
+	(condition "A.NetClass == 'Mains' && B.Reference == 'H?'")
+	(constraint hole_clearance (min 8.1mm)))
