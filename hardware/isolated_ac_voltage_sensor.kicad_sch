@@ -5587,7 +5587,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cf273b68-448e-464d-a798-4407cc9c0d03")
-		(property "Reference" "C7"
+		(property "Reference" "C17"
 			(at 87.63 63.246 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5649,7 +5649,7 @@
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/3e972a19-b8a6-4c99-86cb-0bd8669bd933"
-					(reference "C7")
+					(reference "C17")
 					(unit 1)
 				)
 			)
