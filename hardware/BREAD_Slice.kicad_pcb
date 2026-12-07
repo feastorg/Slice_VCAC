@@ -3900,7 +3900,7 @@
 			(uuid "6a78899f-11d4-4eab-b98c-f0123b952cd6")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/SJ-3524-SMT.step"
+		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/SJ-3524-SMT.step"
 			(offset
 				(xyz -3.5 0 2.6)
 			)
@@ -8578,7 +8578,7 @@
 			(uuid "46e43833-6ca4-4eef-8855-563b564a92a0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/SOIC_05WU-7_DIO.step"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/SOIC_05WU-7_DIO.step"
 			(offset
 				(xyz 0 0 0)
 			)
