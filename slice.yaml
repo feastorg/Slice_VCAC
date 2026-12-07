@@ -1,10 +1,10 @@
-# slice.yaml: BREAD Slice manifest, schema 2.0 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.0'
+# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.2'
 id: slice-vcac
 name: AC Voltage and Current Sensor
 summary: Isolated AC voltage (ZMPT101B) and non-invasive current (SCT-013) measurement slice.
 category: sensing
-status: concept
+status: development
 hardware:
   hw_gen_current: 3
   interface: SI1
@@ -14,8 +14,16 @@ hardware:
     thickness: 1.6mm
   mounting:
     pattern: slice-S-v0
+  exceptions:
+  - item: zones.front_io:J2
+    reason: the mains terminal's pads end 5.8 mm behind the front edge to hold the 5.6 mm mains-to-edge rule, so its 11.4 mm deep body reaches 7.1 mm past the opening; its wires still leave at the front
+    issue: 3
+  - item: zones.front_io:J3
+    reason: the 3.5 mm jack's plug passes the front panel; front-panel.md lists it
+    retire_by: a jack that keeps its plug inside the case, or a cable notch in the panel
   mcu:
     form_factor: nano
+  core: v1
 interfaces:
   host:
     address_default: null
