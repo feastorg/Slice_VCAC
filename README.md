@@ -14,15 +14,19 @@ Nano's analog inputs.
 - Rated for mains up to 250 VAC line to neutral, overvoltage category
   III, pollution degree 2. The voltage divider R13-R9 (5 x 24.9 kOhm,
   1206) feeds TR1's primary about 2 mA at 250 VAC.
-- The mains side is J2, R9-R13 and TR1 pins 1-2. It is kept 5.6 mm
-  (clearance and creepage, reinforced) from everything else on the
+- The mains side is J2, the fuse F1, R9-R13 and TR1 pins 1-2. It is
+  kept 5.6 mm (clearance and creepage, reinforced) from everything else on the
   board, 5.6 mm from the board edge and 8.1 mm from the mounting holes'
   edges. The board's design rules (`hardware/BREAD_Slice.kicad_dru`)
   enforce these figures, which follow IEC 60664-1 as tabulated in TI
   SLUP421.
 - TR1 is the isolation barrier between mains and the slice's logic.
-- No fuse is fitted on the slice. Feed J2 only from a protected
-  circuit.
+- F1, a Littelfuse 372 (TR5) time-lag fuse, 50 mA, 250 V, breaking
+  35 A at 250 VAC (37200500431), sits in the line right after J2. It
+  opens on a line-to-neutral short on the board; one failed divider
+  resistor only raises the draw to about 2.5 mA and does not open it.
+  Where the supply can deliver more than 35 A into a fault, protect
+  J2's feed upstream as well.
 - The current channel touches no mains copper: TR2's primary is the
   insulated wire threaded through it, and the SCT-013 clamps around a
   conductor.

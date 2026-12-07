@@ -543,6 +543,10 @@
       {
         "netclass": "Mains",
         "pattern": "/Isolated AC Voltage Sensor1/AC_*"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "/AC_L_IN"
       }
     ]
   },

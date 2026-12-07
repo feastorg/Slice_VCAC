@@ -2775,6 +2775,158 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Fuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fuse"
+				(at -1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*Fuse*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fuse_0_1"
+				(rectangle
+					(start -0.762 -2.54)
+					(end 0.762 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Fuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "KMLib_IC_Power:AP63205WU-7_Buck_Regulator"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -3872,7 +4024,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 74.93) (xy 147.32 77.47)
+			(xy 154.94 74.93) (xy 154.94 77.47)
 		)
 		(stroke
 			(width 0)
@@ -4051,7 +4203,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 82.55) (xy 147.32 82.55)
+			(xy 139.7 82.55) (xy 154.94 82.55)
 		)
 		(stroke
 			(width 0)
@@ -4231,7 +4383,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 82.55) (xy 147.32 80.01)
+			(xy 154.94 82.55) (xy 154.94 80.01)
 		)
 		(stroke
 			(width 0)
@@ -4644,16 +4796,6 @@
 			(color 0 0 0 1)
 		)
 		(uuid "f202141e-c20d-4cac-b016-06a44f2ecce8")
-	)
-	(wire
-		(pts
-			(xy 139.7 74.93) (xy 147.32 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3e5724c-b88b-403d-8fc8-68997443e8a8")
 	)
 	(wire
 		(pts
@@ -6686,7 +6828,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 152.4 80.01 0)
+		(at 160.02 80.01 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -6697,7 +6839,7 @@
 		(dnp no)
 		(uuid "6e57cae8-957f-4196-a8c1-6b33f029eb92")
 		(property "Reference" "J2"
-			(at 154.432 79.8068 0)
+			(at 162.052 79.8068 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6708,7 +6850,7 @@
 			)
 		)
 		(property "Value" "SPT 2,5/ 2-H-5,0"
-			(at 154.432 77.4954 0)
+			(at 162.052 77.4954 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6719,7 +6861,7 @@
 			)
 		)
 		(property "Footprint" "KMLib_Connectors:1990973"
-			(at 152.4 80.01 0)
+			(at 160.02 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6730,7 +6872,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.phoenixcontact.com/us/products/1990973"
-			(at 152.4 80.01 0)
+			(at 160.02 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6741,7 +6883,7 @@
 			)
 		)
 		(property "Description" "Phoenix Contact SPT 2,5/ 2-H-5,0 push-in PCB terminal block, 2 positions, 5.0 mm; 400 V (III/2), 250 V (III/3)"
-			(at 152.4 80.01 0)
+			(at 160.02 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6752,7 +6894,7 @@
 			)
 		)
 		(property "MPN" "1990973"
-			(at 152.4 80.01 0)
+			(at 160.02 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8594,6 +8736,127 @@
 			(justify left bottom)
 		)
 		(uuid "87089265-b693-4367-834a-3bf57398106a")
+	)
+	(wire
+		(pts
+			(xy 147.32 74.93) (xy 154.94 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b53fe7f6-53db-413c-bd3b-9b6d744c98e8")
+	)
+	(label "AC_L_IN"
+		(at 147.32 74.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "878c03c1-de76-421c-9c19-e2b39833f4a5")
+	)
+	(symbol
+		(lib_id "Device:Fuse")
+		(at 143.51 74.93 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9b35ea7c-341b-40b7-a690-71d4969d0358")
+		(property "Reference" "F1"
+			(at 143.51 77.47 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "T50mA 250V"
+			(at 146.05 71.12 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_Littelfuse_372_D8.50mm"
+			(at 143.51 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_372_datasheet.pdf.pdf"
+			(at 143.51 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Littelfuse 372 TR5 time-lag fuse, 50 mA, 250 V, 35 A at 250 VAC breaking"
+			(at 143.51 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "37200500431"
+			(at 143.51 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "331e9cc1-4452-469d-a697-145f588937fb")
+		)
+		(pin "2"
+			(uuid "72529ecb-00d5-4ab9-bffe-3a5626a5f973")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "F1: Littelfuse 372 (TR5) time-lag, 50 mA, 250 V,\n35 A at 250 VAC breaking. The divider draws\n2.0 mA at 250 VAC. F1 opens on a line-to-neutral\nshort on the board; one shorted resistor does not\nopen it (2.5 mA)."
+		(exclude_from_sim no)
+		(at 142.24 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d7a8a5ec-079b-449b-86a2-9495e24cf7a1")
 	)
 	(sheet_instances
 		(path "/"

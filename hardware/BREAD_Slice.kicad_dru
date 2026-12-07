@@ -1,8 +1,8 @@
 (version 1)
 
-# Mains spacing for the voltage channel's primary side: J2, the R9-R13
-# divider and TR1 pins 1-2 (net class Mains, pattern
-# /Isolated AC Voltage Sensor1/AC_*). 250 V working voltage, pollution
+# Mains spacing for the voltage channel's primary side: J2, fuse F1,
+# the R9-R13 divider and TR1 pins 1-2 (net class Mains, patterns
+# /Isolated AC Voltage Sensor1/AC_* and /AC_L_IN). 250 V working voltage, pollution
 # degree 2, material group III, overvoltage category III. Values from
 # IEC 60664-1 as tabulated in TI SLUP421, "Demystifying clearance and
 # creepage distance for high-voltage end equipment" (2024):
