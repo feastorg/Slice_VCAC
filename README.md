@@ -1,54 +1,92 @@
-# Slice_VCAC: AC Voltage and Current Sensor
+# AC Voltage and Current Sensor (VCAC)
 
-A BREAD slice that measures AC line voltage through an isolating
-ZMPT101B voltage transformer (TR1) and AC current through a ZMCT103C
-board-mounted current transformer (TR2) or an external SCT-013 clamp on
-the 3.5 mm jack J3. Each channel is band-pass amplified by an LM358 with
-an MCP4161 digital potentiometer setting the gain, and read by the
-Nano's analog inputs.
+A BREAD Slice that measures AC line voltage through an isolating ZMPT101B
+voltage transformer (TR1) and AC current through a ZMCT103C board-mounted
+current transformer (TR2) or an external SCT-013 clamp on the 3.5 mm jack
+J3. Each channel is band-pass amplified by an LM358 with an MCP4161 digital
+potentiometer setting the gain, and read by the Nano's analog inputs.
+
+**Board:** S, 70 × 100 mm, 2 layers · **MCU:** Arduino Nano ·
+**Generation:** G3 · details in [`slice.yaml`](slice.yaml)
+
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_VCAC/)
+
+**Safety:** J2 carries mains, rated up to 250 VAC line to neutral
+(overvoltage category III, pollution degree 2). Disconnect it before handling
+the board, and read [Mains hazard and rating](#mains-hazard-and-rating)
+before wiring.
+
+## Connections
+
+| Ref | Label on the board | What it carries |
+| --- | --- | --- |
+| J2 | MAINS 250 VAC; N, L | mains input: **pin 1 neutral (N), pin 2 line (L)**, both marked on the silkscreen; line runs through F1 |
+| J3 | Ext. Jack (back silk) | SCT-013 current clamp, 3.5 mm jack; used only when JP1 and JP2 select it |
+
+J1 is the bus socket.
+
+J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
+(III/2), 250 V (III/3).
 
 ## Mains hazard and rating
 
 **J2 carries mains voltage. Disconnect it before handling the board.**
 
-- Rated for mains up to 250 VAC line to neutral, overvoltage category
-  III, pollution degree 2. The voltage divider R13-R9 (5 x 24.9 kOhm,
-  1206) feeds TR1's primary about 2 mA at 250 VAC.
-- The mains side is J2, the fuse F1, R9-R13 and TR1 pins 1-2. It is
-  kept 5.6 mm (clearance and creepage, reinforced) from everything else on the
+- Rated for mains up to 250 VAC line to neutral, overvoltage category III,
+  pollution degree 2. The voltage divider R13-R9 (5 × 24.9 kOhm, 1206) feeds
+  TR1's primary about 2 mA at 250 VAC.
+- The mains side is J2, the fuse F1, R9-R13 and TR1 pins 1-2. It is kept
+  5.6 mm (clearance and creepage, reinforced) from everything else on the
   board, 5.6 mm from the board edge and 8.1 mm from the mounting holes'
-  edges. The board's design rules (`hardware/BREAD_Slice.kicad_dru`)
-  enforce these figures, which follow IEC 60664-1 as tabulated in TI
-  SLUP421.
+  edges. The board's design rules (`hardware/BREAD_Slice.kicad_dru`) enforce
+  these figures, which follow IEC 60664-1 as tabulated in TI SLUP421.
 - TR1 is the isolation barrier between mains and the slice's logic.
-- F1, a Littelfuse 372 (TR5) time-lag fuse, 50 mA, 250 V, breaking
-  35 A at 250 VAC (37200500431), sits in the line right after J2. It
-  opens on a line-to-neutral short on the board; one failed divider
-  resistor only raises the draw to about 2.5 mA and does not open it.
-  Where the supply can deliver more than 35 A into a fault, protect
-  J2's feed upstream as well.
+- F1, a Littelfuse 372 (TR5) time-lag fuse, 50 mA, 250 V, breaking 35 A at
+  250 VAC (37200500431), sits in the line right after J2. It opens on a
+  line-to-neutral short on the board; one failed divider resistor only
+  raises the draw to about 2.5 mA and does not open it. Where the supply can
+  deliver more than 35 A into a fault, protect J2's feed upstream as well.
 - The current channel touches no mains copper: TR2's primary is the
   insulated wire threaded through it, and the SCT-013 clamps around a
   conductor.
 
-J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal,
-400 V (III/2), 250 V (III/3). Pin 1 is neutral (N), pin 2 is line (L);
-both are marked on the silkscreen.
+## Nano pin map
 
-## E-stop
+| Pin | Net | Purpose |
+| --- | --- | --- |
+| D2 | ESTOP_IN | E-stop input, LOW = stop; bus pin 6 through R23 (1k), R22 (100k) to GND on the Nano side, no pull-up |
+| D3 | INT | bus pin 7 |
+| D4 | SYNC | bus pin 8 |
+| D5 | LED | WS2812B status LED |
+| D7 | CS1 | voltage-channel gain pot U3 (MCP4161) chip select |
+| D8 | CS2 | current-channel gain pot U5 (MCP4161) chip select |
+| D11 | MOSI | MCP4161 SDI/SDO, both pots |
+| D13 | SCK | MCP4161 SCK, both pots |
+| A0 | VOLT1 | voltage channel output |
+| A2 | CURR1 | current channel output |
+| A4 | I2C_DAT | bus pin 4 |
+| A5 | I2C_CLK | bus pin 3 |
 
-Bus pin 6 (E-stop) has a 100 kOhm pull-down to GND on the slice (R22)
-and no pull-up, so an open line reads as stopped.
+## Status
 
-## Documentation
+- Built: not yet built. The silkscreen title reads "BREAD Slice / AC Voltage
+  and Current Sensor / SLC_VCAC / G3 r1 11-2026".
+- Tested: no bench records.
+- Known issues: none open.
 
-Please refer to the [docs](/docs) for more info.
+## Use
 
----
+Select the current sensor with the three-pad solder jumpers JP1 and JP2,
+both open as supplied: bridge each one's centre pad to the pad wired to the
+on-board ZMCT103C (TR2, pad A in the schematic), or to the pad wired to J3
+for an SCT-013 clamp (pad B). Set both the same way. The jumpers are on the
+back, where the silkscreen marks "THT CT" and "Ext. Jack" beside them.
 
-<div align="center">
-  <p>
-    <img src="https://img.shields.io/badge/Developed_by-UWO--FAST--et--al-orange" alt="Developed by UWO-FAST et al.">
-    <img src="https://img.shields.io/badge/Powered_by-Open_Source-blue" alt="Powered by Open Source">
-  </p>
-</div>
+The channel gains are set over SPI through the MCP4161 pots (100k, 257
+taps, non-volatile).
+
+Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
+(D2) with no internal pull-up, as
+[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
+requires of a G3 board. Sensor datasheets and design notes are in
+[`documentation/`](documentation/).
