@@ -1348,7 +1348,7 @@
 			)
 		)
 		(sheetfile "BREAD_Slice.kicad_sch")
-		(attr exclude_from_pos_files)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
@@ -3268,7 +3268,7 @@
 		(embedded_fonts no)
 		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/1990973.stp"
 			(offset
-				(xyz -2.3 3.53 6.75)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)

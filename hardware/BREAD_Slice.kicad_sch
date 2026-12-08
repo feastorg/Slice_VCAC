@@ -5,8 +5,8 @@
 	(uuid "66043bca-a260-4915-9fce-8a51d324c687")
 	(paper "A4")
 	(title_block
-		(title "BREAD Slice / AC Voltage and Current Sensor / SLC_VCAC")
-		(date "2026-11")
+		(title "SLC_VCAC G3 r1")
+		(date "2026-12")
 		(rev "G3 r1")
 	)
 	(lib_symbols
