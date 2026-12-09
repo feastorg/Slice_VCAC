@@ -9,7 +9,7 @@ potentiometer setting the gain, and read by the Nano's analog inputs.
 **Board:** S, 70 × 100 mm, 2 layers · **MCU:** Arduino Nano ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_VCAC/)
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_VCAC/)
 
 **Safety:** J2 carries mains, rated up to 250 VAC line to neutral
 (overvoltage category III, pollution degree 2). Disconnect it before handling
