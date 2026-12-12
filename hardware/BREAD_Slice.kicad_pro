@@ -707,5 +707,7 @@
       "Non-Invasive AC Current Sensor1"
     ]
   ],
-  "text_variables": {}
+  "text_variables": {
+    "SOURCE_STAMP": "UNSTAMPED"
+  }
 }
