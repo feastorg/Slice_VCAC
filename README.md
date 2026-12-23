@@ -81,9 +81,10 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   others are JLC's, all on the back.
 - Tested: no bench records.
 - Known limits, simulated and not measured (MCP6002 on 5 V):
-  - The voltage channel clips above about 276 VAC at 60 Hz and 279 VAC at
+  - The voltage channel clips above about 336 VAC at 60 Hz and 340 VAC at
     50 Hz. With every part at its worst tolerance and a 4.9 V rail that falls
-    to 249 VAC, so 250 VAC +10% (275 VAC) is not guaranteed.
+    to 303 VAC, above 250 VAC +10% (275 VAC). These are amplifier limits; the
+    mains rating stays 250 VAC.
   - The current channel clips above about 8.5 A through TR2, or 17 A with an
     SCT-013-000 (7.8 A and 15 A at worst tolerances). The first stage sets
     both limits; the gain pots follow it and cannot raise them.
@@ -105,9 +106,10 @@ same as no current. An SCT-013-000 gives 50 mA at 100 A, which puts 0.25 W in
 RB2, more than an 0805 part's usual 1/8 W; keep it below 70 A.
 
 The channel gains are set over SPI through the MCP4161 pots (100k, 257
-taps, non-volatile). Simulated at 60 Hz, A0 swings 0.84 to 4.16 V at 250 VAC
-with code 64, and 1.18 to 3.82 V at 120 VAC with code 128. Code 128 clips at
-250 VAC and code 256 clips at 120 VAC. Gain is not proportional to the code.
+taps, non-volatile). Simulated at 60 Hz, A0 swings 1.14 to 3.86 V at 250 VAC
+with code 64, and 1.42 to 3.58 V at 120 VAC with code 128. Code 128 reaches
+0.24 to 4.75 V at 250 VAC and clips at 275 VAC; code 256 clips at 120 VAC.
+Gain is not proportional to the code.
 
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (D2) with no internal pull-up, as

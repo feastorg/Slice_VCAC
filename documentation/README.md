@@ -9,6 +9,7 @@
   - https://forum.arduino.cc/t/warning-about-zmpt101b-voltage-sensor-modules-with-active-output/693258
   - line: https://www.digikey.ca/en/products/detail/vishay-dale/CRCW2512127KFKEG/1173717
   - burden: https://www.digikey.ca/en/products/detail/vishay-beyschlag-draloric-bc-components/MCA1206MD1000DP500/3883970
+    - fitted: RB1 82 ohm 0.1% (RESI PTFR0805B82R0N9), RB2 100 ohm 0.1% (UNI-ROYAL TC0525B1000T5G)
 - OpenEnergyMonitor (EMON)
   - links
     - https://github.com/openenergymonitor/emonVs

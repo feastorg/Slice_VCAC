@@ -10334,7 +10334,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "82"
 			(at 0 -1.65 0)
 			(layer "B.Fab")
 			(uuid "b13fd7ba-7cba-4ef3-b953-f55008451606")
@@ -10386,7 +10386,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TC0525B1000T5G"
+		(property "MPN" "PTFR0805B82R0N9"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -10400,7 +10400,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2988934"
+		(property "LCSC" "C351544"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")

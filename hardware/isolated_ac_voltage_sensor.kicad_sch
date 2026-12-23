@@ -1880,7 +1880,7 @@
 		)
 		(uuid "05313d64-963c-465a-ab40-c4742e456f1d")
 	)
-	(text "Lowest AC Regularly Used\nR_burden = 100ohm\nI_secnd = 0.072mA (@9VAC)\nV_burden = R_burden * I_secnd = 7.2mV"
+	(text "Lowest AC Regularly Used\nR_burden = 82ohm\nI_secnd = 0.072mA (@9VAC)\nV_burden = R_burden * I_secnd = 5.9mV"
 		(exclude_from_sim no)
 		(at 211.074 105.41 0)
 		(effects
@@ -1924,7 +1924,7 @@
 		)
 		(uuid "3e446448-62ab-4210-b2b9-0a5263712e40")
 	)
-	(text "wiper, unloaded, V RMS (60Hz)\n\n250VAC, code 64:\n1.59V * 0.25 = 0.40V\n\n120VAC, code 128:\n0.76V * 0.50 = 0.38V\n\n9VAC, code 256: 0.06V"
+	(text "wiper, unloaded, V RMS (60Hz)\n\n250VAC, code 64:\n1.30V * 0.25 = 0.33V\n\n120VAC, code 128:\n0.62V * 0.50 = 0.31V\n\n9VAC, code 256: 0.05V"
 		(exclude_from_sim no)
 		(at 92.202 82.296 0)
 		(effects
@@ -1987,7 +1987,7 @@
 		)
 		(uuid "65e039db-a4df-4dc3-a404-ff94e8bee162")
 	)
-	(text "output, simulated\n(MCP6002, 60Hz):\n\n250VAC, code 64:\n0.84V to 4.16V\n\n120VAC, code 128:\n1.18V to 3.82V\n\n120VAC, code 192:\n0.11V to 4.89V\n\n250VAC, code 128\nand above: clips"
+	(text "output, simulated\n(MCP6002, 60Hz):\n\n250VAC, code 64:\n1.14V to 3.86V\n\n120VAC, code 128:\n1.42V to 3.58V\n\n120VAC, code 192:\n0.54V to 4.46V\n\n250VAC, code 128:\n0.24V to 4.75V"
 		(exclude_from_sim no)
 		(at 36.83 64.516 0)
 		(effects
@@ -2045,7 +2045,7 @@
 		)
 		(uuid "8bf2c4c6-1114-4ca1-97de-d55c78a27763")
 	)
-	(text "wiper peaks (60Hz),\nunloaded\n\n250VAC, code 64:\n0.06V to 1.19V\n\n120VAC, code 128:\n0.71V to 1.79V\n\n9VAC, code 256:\n2.42V to 2.58V"
+	(text "wiper peaks (60Hz),\nunloaded\n\n250VAC, code 64:\n0.16V to 1.09V\n\n120VAC, code 128:\n0.81V to 1.69V\n\n9VAC, code 256:\n2.43V to 2.57V"
 		(exclude_from_sim no)
 		(at 114.3 98.552 0)
 		(effects
@@ -2091,7 +2091,7 @@
 		)
 		(uuid "9002d3ad-2399-44e4-bb51-876243725759")
 	)
-	(text "North America AC\nR_burden = 100ohm\nI_secnd = 0.96mA (@120VAC)\nV_burden = R_burden * I_secnd = 96mV"
+	(text "North America AC\nR_burden = 82ohm\nI_secnd = 0.96mA (@120VAC)\nV_burden = R_burden * I_secnd = 79mV"
 		(exclude_from_sim no)
 		(at 211.074 98.044 0)
 		(effects
@@ -2102,7 +2102,7 @@
 		)
 		(uuid "9b10ea20-9370-416a-9f19-4288fc4e67d9")
 	)
-	(text "Maximum AC Design Point\nR_burden = 100ohm\nI_secnd = 2mA (@250VAC)\nV_burden = R_burden * I_secnd = 200mV"
+	(text "Maximum AC Design Point\nR_burden = 82ohm\nI_secnd = 2mA (@250VAC)\nV_burden = R_burden * I_secnd = 164mV"
 		(exclude_from_sim no)
 		(at 209.55 71.12 0)
 		(effects
@@ -2219,7 +2219,7 @@
 		)
 		(uuid "ddd9af8f-8305-4d84-aa74-67d47a46e18b")
 	)
-	(text "stage 1 output, peaks,\nsimulated (60Hz)\n\n250VAC: 0.26-4.74V\n120VAC: 1.42-3.58V\n9VAC: 2.42-2.58V\n\nclips above 276VAC,\nworst case 249VAC"
+	(text "stage 1 output, peaks,\nsimulated (60Hz)\n\n250VAC: 0.66-4.34V\n120VAC: 1.62-3.38V\n9VAC: 2.43-2.57V\n\nclips above 336VAC,\nworst case 303VAC"
 		(exclude_from_sim no)
 		(at 133.096 100.076 0)
 		(effects
@@ -6190,7 +6190,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "82"
 			(at 181.102 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6244,7 +6244,7 @@
 				)
 			)
 		)
-		(property "MPN" "TC0525B1000T5G"
+		(property "MPN" "PTFR0805B82R0N9"
 			(at 182.88 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -6255,7 +6255,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2988934"
+		(property "LCSC" "C351544"
 			(at 182.88 86.36 0)
 			(hide yes)
 			(show_name no)
