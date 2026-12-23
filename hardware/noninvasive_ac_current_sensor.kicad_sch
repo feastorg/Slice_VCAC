@@ -2318,7 +2318,7 @@
 		)
 		(uuid "ff3893c7-c33d-4f95-8d56-4d5c88c6be5d")
 	)
-	(text "-ZMCT103C: 0 to 10A maps 0 to 10mA w/ \n  100ohm burden resistor results in 0 to 1000mV\n-ZMCT103D: results in 0 to 375mV.\n-SCT-013-000: 0 to 100A maps to 0 to 5mA w/ \n  100ohm burden resistor results in 0 to 500mV\n-SCT-013-xxx: (except xxx=000) result in 0 to 1000mV"
+	(text "-ZMCT103C: 0 to 10A maps 0 to 10mA w/ \n  100ohm burden resistor results in 0 to 1000mV\n-ZMCT103D: results in 0 to 375mV.\n-SCT-013-000: 0 to 100A maps to 0 to 50mA w/ \n  100ohm burden resistor results in 0 to 5000mV\n-SCT-013-xxx: (except xxx=000) result in 0 to 1000mV"
 		(exclude_from_sim no)
 		(at 259.334 66.04 0)
 		(effects
@@ -2483,7 +2483,7 @@
 		)
 		(uuid "8ddca683-df21-4a64-811e-24c23613a6e4")
 	)
-	(text "-ZMCT103C is a N.I.S.C. current transformer 0-10A with 5mA @ 5A (1:1000 ratio).\n-ZMCT103D is a N.I.S.C. current transformer 0-10A with internal resistance of \n150R and 2.5mA @ 5A (1:2000 ratio) resulting in 375mV.\n-SCT-013-xxx is a family of N.I.S.C. current transformer from 5A to 100A max.\n	- xxx signifies its maximum current i.e. 010 is 10A and 000 is 100A\n	- xxx=000 is a current type output from 0-5mA w/ built-in TVS diode\n	- all others are voltage type output from  0-1V\n*N.I.S.C. = non-invasive split-core"
+	(text "-ZMCT103C is a N.I.S.C. current transformer 0-10A with 5mA @ 5A (1:1000 ratio).\n-ZMCT103D is a N.I.S.C. current transformer 0-10A with internal resistance of \n150R and 2.5mA @ 5A (1:2000 ratio) resulting in 375mV.\n-SCT-013-xxx is a family of N.I.S.C. current transformer from 5A to 100A max.\n	- xxx signifies its maximum current i.e. 010 is 10A and 000 is 100A\n	- xxx=000 is a current type output from 0-50mA w/ built-in TVS diode\n	- all others are voltage type output from  0-1V\n*N.I.S.C. = non-invasive split-core"
 		(exclude_from_sim no)
 		(at 259.334 55.118 0)
 		(effects
@@ -4033,6 +4033,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL21B474KBFNNNE"
+			(at 171.45 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13967"
+			(at 171.45 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "f3012090-603f-47d6-9a2f-2e9b62089ea6")
 		)
@@ -4091,7 +4113,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm358b.pdf"
 			(at 64.77 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4103,6 +4125,28 @@
 			)
 		)
 		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+			(at 64.77 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM358BIDR"
+			(at 64.77 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 64.77 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4211,6 +4255,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 34.29 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 34.29 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ef073c60-524f-40cb-a3ac-e6ebcb9dfa55")
 		)
@@ -4282,6 +4348,28 @@
 			)
 		)
 		(property "Description" "Qingxian Zeming Langxi Electronic ZMCT103C current transformer 1000:1 10A"
+			(at 219.71 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ZMCT103C"
+			(at 219.71 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 219.71 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -4384,6 +4472,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1000T5E"
+			(at 190.5 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 190.5 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "586f32e5-bf64-4fd0-b995-1b7ab328f533")
 		)
@@ -4446,7 +4556,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm358b.pdf"
 			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -4458,6 +4568,28 @@
 			)
 		)
 		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+			(at 41.91 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM358BIDR"
+			(at 41.91 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -4566,6 +4698,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F2202T5E"
+			(at 63.5 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17560"
+			(at 63.5 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "338657ac-076f-4e62-b415-1d155e9bf374")
 		)
@@ -4625,7 +4779,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/sj-352x-smt.pdf"
 			(at 247.65 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -4681,6 +4835,28 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "MPN" "SJ-3524-SMT-TR"
+			(at 247.65 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 247.65 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "2"
@@ -4759,6 +4935,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 158.75 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 158.75 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
 			(at 158.75 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5100,6 +5298,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F2202T5E"
+			(at 137.16 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17560"
+			(at 137.16 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e290d675-dad9-4972-8317-8b6065320429")
 		)
@@ -5172,6 +5392,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 67.31 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 67.31 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
 			(at 67.31 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -5256,6 +5498,28 @@
 		)
 		(property "Description" "Single Digital Potentiometer, SPI interface, 257 taps, 5/10/50/100 kohm, non-volatile memory"
 			(at 144.78 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP4161-104E/SN"
+			(at 144.78 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 144.78 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5363,6 +5627,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 87.63 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 87.63 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d1e7e3cb-e0e2-4a8e-b62f-bbdfe68df3c8")
 		)
@@ -5445,6 +5731,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 99.06 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 99.06 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4eef5014-358e-42ba-b37d-6035012032dd")
 		)
@@ -5515,6 +5823,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 137.16 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TCC0805X7R683K500DT"
+			(at 137.16 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C282779"
 			(at 137.16 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -5607,6 +5937,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 99.06 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 99.06 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0b079977-2429-4fed-b1b3-61d2d228352a")
 		)
@@ -5664,7 +6016,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm358b.pdf"
 			(at 137.16 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -5676,6 +6028,28 @@
 			)
 		)
 		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+			(at 137.16 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM358BIDR"
+			(at 137.16 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 137.16 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -5784,6 +6158,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 170.18 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 170.18 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "04ba989f-c15c-4ca7-8679-496febe775db")
 		)
@@ -5856,6 +6252,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 67.31 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 67.31 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
 			(at 67.31 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5946,6 +6364,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL21B474KBFNNNE"
+			(at 97.79 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13967"
+			(at 97.79 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "3716b36b-3158-4144-a43a-7eb49e8f0db0")
 		)
@@ -6016,6 +6456,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 63.5 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TCC0805X7R683K500DT"
+			(at 63.5 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C282779"
 			(at 63.5 91.44 0)
 			(hide yes)
 			(show_name no)
