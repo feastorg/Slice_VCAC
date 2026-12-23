@@ -44,8 +44,12 @@
   - https://www.digikey.ca/en/products/detail/stackpole-electronics-inc/RMCF1206FT24K9/1759803
 - op amp mcp4161
   - https://www.digikey.ca/en/products/detail/microchip-technology/MCP4161-104E-SN/1874204
-- op amp LM358BIDR
-  - https://www.digikey.ca/en/products/detail/texas-instruments/LM358BIDR/10715421
+- op amp MCP6002T-I/SN
+  - https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf
+- line res ERJ-P08F2492V 24.9K OHM 1% 1206 anti-surge
+  - https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf
+- voltage transformer ZMPT101K (same pins and ratio as the ZMPT101B)
+  - https://5krorwxhmqqirik.leadongcdn.com/ZMPT101K+specification-aidikBqoKomRilSkopqmikp.pdf
 
 ### other options
 
