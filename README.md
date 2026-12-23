@@ -47,8 +47,11 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   raises the draw to about 2.5 mA and does not open it. Where the supply can
   deliver more than 35 A into a fault, protect J2's feed upstream as well.
 - The current channel touches no mains copper: TR2's primary is the
-  insulated wire threaded through it, and the SCT-013 clamps around a
-  conductor.
+  insulated wire threaded through it, and the SCT-013 clamps around an
+  insulated conductor. The clamp's own insulation is tested at only
+  1000 VAC, so never put it on a bare one.
+- TR1 is a Zeming ZMPT101B, 4000 V isolation, for -40 to +60 °C. Its
+  datasheet states no insulation class or safety approval.
 
 ## Nano pin map
 
@@ -71,8 +74,15 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / AC Voltage
   and Current Sensor / SLC_VCAC / G3 r1 11-2026".
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
+- Hand parts: A1, D1, F1, J1-J3, R9-R13, R23, TR1, TR2 and U2-U5. The others
+  are JLC's, all on the back.
 - Tested: no bench records.
-- Known issues: none open.
+- Known issues: the LM358B's output stops 1.35 to 1.42 V below +5V, so the
+  first stage of each channel clips, by calculation, above about 120 VAC on
+  J2 and about 3.7 A through TR2 (7.5 A with an SCT-013-000). The gain pots
+  follow that stage and cannot prevent it.
 
 ## Use
 
@@ -81,6 +91,11 @@ both open as supplied: bridge each one's centre pad to the pad wired to the
 on-board ZMCT103C (TR2, pad A in the schematic), or to the pad wired to J3
 for an SCT-013 clamp (pad B). Set both the same way. The jumpers are on the
 back, where the silkscreen marks "THT CT" and "Ext. Jack" beside them.
+
+With J3 selected and nothing plugged in, the jack's tip switch ties the
+channel's 2.5 V bias to GND: the first stage sits at 0 V and A2 at 2.5 V, the
+same as no current. An SCT-013-000 gives 50 mA at 100 A, which puts 0.25 W in
+RB2 (1/8 W); keep it below 70 A.
 
 The channel gains are set over SPI through the MCP4161 pots (100k, 257
 taps, non-volatile).
