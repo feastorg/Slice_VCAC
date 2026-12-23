@@ -1,9 +1,9 @@
 # AC Voltage and Current Sensor (VCAC)
 
-A BREAD Slice that measures AC line voltage through an isolating ZMPT101B
+A BREAD Slice that measures AC line voltage through an isolating ZMPT101K
 voltage transformer (TR1) and AC current through a ZMCT103C board-mounted
 current transformer (TR2) or an external SCT-013 clamp on the 3.5 mm jack
-J3. Each channel is band-pass amplified by an LM358 with an MCP4161 digital
+J3. Each channel is band-pass amplified by an MCP6002 with an MCP4161 digital
 potentiometer setting the gain, and read by the Nano's analog inputs.
 
 **Board:** S, 70 × 100 mm, 2 layers · **MCU:** Arduino Nano ·
@@ -34,12 +34,17 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
 
 - Rated for mains up to 250 VAC line to neutral, overvoltage category III,
   pollution degree 2. The voltage divider R13-R9 (5 × 24.9 kOhm, 1206) feeds
-  TR1's primary about 2 mA at 250 VAC.
-- The mains side is J2, the fuse F1, R9-R13 and TR1 pins 1-2. It is kept
-  5.6 mm (clearance and creepage, reinforced) from everything else on the
-  board, 5.6 mm from the board edge and 8.1 mm from the mounting holes'
-  edges. The board's design rules (`hardware/BREAD_Slice.kicad_dru`) enforce
-  these figures, which follow IEC 60664-1 as tabulated in TI SLUP421.
+  TR1's primary about 2 mA at 250 VAC. The resistors are anti-surge parts
+  (Panasonic ERJ-P08F2492V, 0.66 W, 1000 V maximum overload).
+- The mains side is J2, the fuse F1, R9-R13 and TR1 pins 1-2. Its
+  copper is kept 5.6 mm (clearance and creepage, reinforced) from all other
+  copper, measured in plan view, so also from copper on the other side of the
+  board. It is 5.6 mm from the board edge and 8.1 mm from the mounting holes'
+  edges. These figures follow IEC 60664-1 as tabulated in TI SLUP421.
+- The board's design rules (`hardware/BREAD_Slice.kicad_dru`) enforce them.
+  KiCad's clearance and creepage rules do not compare copper across layers, so
+  a rule area, "mains plan view", covers the mains copper plus 5.63 mm on both
+  layers. Its outline is fixed: redraw it when mains copper moves.
 - TR1 is the isolation barrier between mains and the slice's logic.
 - F1, a Littelfuse 372 (TR5) time-lag fuse, 50 mA, 250 V, breaking 35 A at
   250 VAC (37200500431), sits in the line right after J2. It opens on a
@@ -47,8 +52,11 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   raises the draw to about 2.5 mA and does not open it. Where the supply can
   deliver more than 35 A into a fault, protect J2's feed upstream as well.
 - The current channel touches no mains copper: TR2's primary is the
-  insulated wire threaded through it, and the SCT-013 clamps around a
-  conductor.
+  insulated wire threaded through it, and the SCT-013 clamps around an
+  insulated conductor. The clamp's own insulation is tested at only
+  1000 VAC, so never put it on a bare one.
+- TR1 is a Zeming ZMPT101K, 4000 V isolation, for -40 to +85 °C. Its
+  datasheet states no insulation class or safety approval.
 
 ## Nano pin map
 
@@ -71,8 +79,22 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / AC Voltage
   and Current Sensor / SLC_VCAC / G3 r1 11-2026".
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
+- Hand parts: A1, D1, F1, J1-J3, R9-R13, R23, TR1, TR2, U3 and U5. The
+  others are JLC's, all on the back.
 - Tested: no bench records.
-- Known issues: none open.
+- Known limits, simulated and not measured (MCP6002 on 5 V):
+  - The voltage channel clips above about 336 VAC at 60 Hz and 340 VAC at
+    50 Hz. With every part at its worst tolerance and a 4.9 V rail that falls
+    to 303 VAC, above 250 VAC +10% (275 VAC). These are amplifier limits; the
+    mains rating stays 250 VAC.
+  - The current channel clips above about 8.5 A through TR2, or 17 A with an
+    SCT-013-000 (7.8 A and 15 A at worst tolerances). The first stage sets
+    both limits; the gain pots follow it and cannot raise them.
+- Known limit, as drawn: at J2 the line and neutral pads are 2.6 mm apart,
+  ahead of F1. That is above the board's 1.5 mm rule between mains nets and
+  below the 3.0 mm basic clearance for 4 kV.
 
 ## Use
 
@@ -82,8 +104,16 @@ on-board ZMCT103C (TR2, pad A in the schematic), or to the pad wired to J3
 for an SCT-013 clamp (pad B). Set both the same way. The jumpers are on the
 back, where the silkscreen marks "THT CT" and "Ext. Jack" beside them.
 
+With J3 selected and nothing plugged in, the jack's tip switch ties the
+channel's 2.5 V bias to GND: the first stage sits at 0 V and A2 at 2.5 V, the
+same as no current. An SCT-013-000 gives 50 mA at 100 A, which puts 0.25 W in
+RB2, more than an 0805 part's usual 1/8 W; keep it below 70 A.
+
 The channel gains are set over SPI through the MCP4161 pots (100k, 257
-taps, non-volatile).
+taps, non-volatile). Simulated at 60 Hz, A0 swings 1.14 to 3.86 V at 250 VAC
+with code 64, and 1.42 to 3.58 V at 120 VAC with code 128. Code 128 reaches
+0.24 to 4.75 V at 250 VAC and clips at 275 VAC; code 256 clips at 120 VAC.
+Gain is not proportional to the code.
 
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (D2) with no internal pull-up, as

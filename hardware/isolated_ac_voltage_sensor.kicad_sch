@@ -8,10 +8,10 @@
 		(title "SLC_VCAC G3 r1")
 		(date "2026-12")
 		(rev "G3 r1")
-		(comment 1 "Voltage channel: resistor divider, ZMPT101B, LM358, MCP4161 gain")
+		(comment 1 "Voltage channel: resistor divider, ZMPT101K, MCP6002, MCP4161 gain")
 	)
 	(lib_symbols
-		(symbol "Amplifier_Operational:LM358"
+		(symbol "Amplifier_Operational:MCP6002-xSN"
 			(pin_names
 				(offset 0.127)
 			)
@@ -31,7 +31,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "LM358"
+			(property "Value" "MCP6002-xSN"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -53,7 +53,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+			(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -64,7 +64,7 @@
 					)
 				)
 			)
-			(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+			(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -107,7 +107,7 @@
 					)
 				)
 			)
-			(symbol "LM358_1_1"
+			(symbol "MCP6002-xSN_1_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -175,7 +175,7 @@
 					)
 				)
 			)
-			(symbol "LM358_2_1"
+			(symbol "MCP6002-xSN_2_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -243,7 +243,7 @@
 					)
 				)
 			)
-			(symbol "LM358_3_1"
+			(symbol "MCP6002-xSN_3_1"
 				(pin power_in line
 					(at -2.54 -7.62 90)
 					(length 3.81)
@@ -1880,7 +1880,7 @@
 		)
 		(uuid "05313d64-963c-465a-ab40-c4742e456f1d")
 	)
-	(text "Lowest AC Regularly Used\nR_burden = 100ohm\nI_secnd = 0.072mA (@9VAC)\nV_burden = R_burden * I_secnd = 7.2mV"
+	(text "Lowest AC Regularly Used\nR_burden = 82ohm\nI_secnd = 0.072mA (@9VAC)\nV_burden = R_burden * I_secnd = 5.9mV"
 		(exclude_from_sim no)
 		(at 211.074 105.41 0)
 		(effects
@@ -1924,7 +1924,7 @@
 		)
 		(uuid "3e446448-62ab-4210-b2b9-0a5263712e40")
 	)
-	(text "max \n2VAC @10% = 2v * 0.1\n	    = 0.2V\n\ntyp.\n0.96VAC @ 25% = 0.96V * 0.25\n		   = 0.24V\n\nmin\n0.05VAC @ 100% = 0.05 * 1\n			 = 0.05V"
+	(text "wiper, unloaded, V RMS (60Hz)\n\n250VAC, code 64:\n1.30V * 0.25 = 0.33V\n\n120VAC, code 128:\n0.62V * 0.50 = 0.31V\n\n9VAC, code 256: 0.05V"
 		(exclude_from_sim no)
 		(at 92.202 82.296 0)
 		(effects
@@ -1987,7 +1987,7 @@
 		)
 		(uuid "65e039db-a4df-4dc3-a404-ff94e8bee162")
 	)
-	(text "output max in \nat max attenuation:\n\n0.2V * 10 = 2V\nfinal = 0.5V to 4.5V\n\noutput typ. in \nat part attenuation\n0.24V * 10 = 2.4V\nfinal = 0.1V to 4.9V\n\noutput min at\nmin attenuation:\n\n0.05V * 10 = 0.5V\nfinal = 2V to 3V"
+	(text "output, simulated\n(MCP6002, 60Hz):\n\n250VAC, code 64:\n1.14V to 3.86V\n\n120VAC, code 128:\n1.42V to 3.58V\n\n120VAC, code 192:\n0.54V to 4.46V\n\n250VAC, code 128:\n0.24V to 4.75V"
 		(exclude_from_sim no)
 		(at 36.83 64.516 0)
 		(effects
@@ -2045,7 +2045,7 @@
 		)
 		(uuid "8bf2c4c6-1114-4ca1-97de-d55c78a27763")
 	)
-	(text "max at max atten.\n0.5V to 4.5V @10% \n= (0.5V to 4.5V) * 0.1\n= 0.05V to 0.45V\n\ntyp. at part. atten.\n1.54V to 3.46V @25% \n= (1.54V to 3.46V) * 0.25\n= 0.385 V to 0.865V\n\nmin at min atten.\n2.45V to 2.55V @100% \n= (2.45V to 2.55V) * 0.1\n= 2.45V to 2.55V"
+	(text "wiper peaks (60Hz),\nunloaded\n\n250VAC, code 64:\n0.16V to 1.09V\n\n120VAC, code 128:\n0.81V to 1.69V\n\n9VAC, code 256:\n2.43V to 2.57V"
 		(exclude_from_sim no)
 		(at 114.3 98.552 0)
 		(effects
@@ -2091,7 +2091,7 @@
 		)
 		(uuid "9002d3ad-2399-44e4-bb51-876243725759")
 	)
-	(text "North America AC\nR_burden = 100ohm\nI_secnd = 0.96mA (@120VAC)\nV_burden = R_burden * I_secnd = 96mV"
+	(text "North America AC\nR_burden = 82ohm\nI_secnd = 0.96mA (@120VAC)\nV_burden = R_burden * I_secnd = 79mV"
 		(exclude_from_sim no)
 		(at 211.074 98.044 0)
 		(effects
@@ -2102,7 +2102,7 @@
 		)
 		(uuid "9b10ea20-9370-416a-9f19-4288fc4e67d9")
 	)
-	(text "Maximum AC Design Point\nR_burden = 100ohm\nI_secnd = 2mA (@250VAC)\nV_burden = R_burden * I_secnd = 200mV"
+	(text "Maximum AC Design Point\nR_burden = 82ohm\nI_secnd = 2mA (@250VAC)\nV_burden = R_burden * I_secnd = 164mV"
 		(exclude_from_sim no)
 		(at 209.55 71.12 0)
 		(effects
@@ -2219,7 +2219,7 @@
 		)
 		(uuid "ddd9af8f-8305-4d84-aa74-67d47a46e18b")
 	)
-	(text "output max (200mV)\n= 2.5V -/+2V\n= 0.5V to 4.5V\n\noutput typ. (96mV) \n= 2.5V -/+0.96V\n= 1.54V to 3.46V\n\noutput min (7mV) \n= 2.5V -/+0.07V\n= 2.43V to 2.57V"
+	(text "stage 1 output, peaks,\nsimulated (60Hz)\n\n250VAC: 0.66-4.34V\n120VAC: 1.62-3.38V\n9VAC: 2.43-2.57V\n\nclips above 336VAC,\nworst case 303VAC"
 		(exclude_from_sim no)
 		(at 133.096 100.076 0)
 		(effects
@@ -3732,7 +3732,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 238.76 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -3744,6 +3744,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 238.76 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-P08F2492V"
+			(at 238.76 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 238.76 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -3834,6 +3856,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1003T5E"
+			(at 55.88 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C149504"
+			(at 55.88 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d7a33a9f-cbf9-4d08-b302-96a59726214b")
 		)
@@ -3914,6 +3958,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB153"
+			(at 129.54 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107143"
+			(at 129.54 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "15395242-5e7f-44ac-87eb-3776e0479569")
 		)
@@ -3930,7 +3996,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LM358")
+		(lib_id "Amplifier_Operational:MCP6002-xSN")
 		(at 57.15 67.31 0)
 		(mirror y)
 		(unit 2)
@@ -3951,7 +4017,7 @@
 				)
 			)
 		)
-		(property "Value" "LM358BIDR"
+		(property "Value" "MCP6002T-I/SN"
 			(at 53.848 62.484 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3972,7 +4038,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
 			(at 57.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3983,7 +4049,29 @@
 				)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+		(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
+			(at 57.15 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP6002T-I/SN"
+			(at 57.15 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7377"
 			(at 57.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4092,6 +4180,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 151.13 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 151.13 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c63aedd4-d44a-4212-a24c-ce873249a704")
 		)
@@ -4108,7 +4218,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LM358")
+		(lib_id "Amplifier_Operational:MCP6002-xSN")
 		(at 129.54 83.82 180)
 		(unit 1)
 		(body_style 1)
@@ -4128,7 +4238,7 @@
 				)
 			)
 		)
-		(property "Value" "LM358BIDR"
+		(property "Value" "MCP6002T-I/SN"
 			(at 124.714 87.884 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4149,7 +4259,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
 			(at 129.54 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -4160,7 +4270,29 @@
 				)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+		(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
+			(at 129.54 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP6002T-I/SN"
+			(at 129.54 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7377"
 			(at 129.54 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -4348,6 +4480,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 163.83 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 163.83 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "48b9e04e-d402-4acd-97d3-9ed02bd27c79")
 		)
@@ -4418,6 +4572,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 165.1 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B474KBFNNNE"
+			(at 165.1 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13967"
 			(at 165.1 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4502,6 +4678,28 @@
 		)
 		(property "Description" "Single Digital Potentiometer, SPI interface, 257 taps, 5/10/50/100 kohm, non-volatile memory"
 			(at 140.97 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP4161-104E/SN"
+			(at 140.97 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 140.97 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4694,6 +4892,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 91.44 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 91.44 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "077cdf2e-7e4d-4c56-bb18-db3fdccf4c82")
 		)
@@ -4764,6 +4984,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 129.54 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1003T5E"
+			(at 129.54 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C149504"
 			(at 129.54 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -4854,6 +5096,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 25.4 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 25.4 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "133feb30-4c9e-44bb-8ffa-732262755d38")
 		)
@@ -4911,7 +5175,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 248.92 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4933,8 +5197,30 @@
 				)
 			)
 		)
-		(property "Specs" " 1/4W 1% 2512"
+		(property "Specs" "0.66W 1% 1206"
 			(at 248.158 78.994 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-P08F2492V"
+			(at 248.92 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 248.92 81.28 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5023,6 +5309,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 77.47 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 77.47 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9511a079-49d1-46be-9e0c-8b0d3ec02e0a")
 		)
@@ -5093,6 +5401,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 55.88 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB153"
+			(at 55.88 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107143"
 			(at 55.88 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -5264,6 +5594,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 59.69 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 59.69 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "78364168-c0ba-4b82-af3d-92e9fe1506ef")
 		)
@@ -5321,7 +5673,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 208.28 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5333,6 +5685,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 208.28 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-P08F2492V"
+			(at 208.28 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 208.28 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5381,7 +5755,7 @@
 				)
 			)
 		)
-		(property "Value" "ZMPT101"
+		(property "Value" "ZMPT101K"
 			(at 194.31 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5424,6 +5798,28 @@
 				)
 			)
 		)
+		(property "MPN" "ZMPT101K"
+			(at 194.31 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 194.31 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "b1835db8-eaba-4e88-84e7-952cbb51550a")
 		)
@@ -5446,7 +5842,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LM358")
+		(lib_id "Amplifier_Operational:MCP6002-xSN")
 		(at 33.02 93.98 0)
 		(mirror y)
 		(unit 3)
@@ -5468,7 +5864,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LM358BIDR"
+		(property "Value" "MCP6002T-I/SN"
 			(at 33.782 99.06 90)
 			(hide yes)
 			(show_name no)
@@ -5491,7 +5887,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
 			(at 33.02 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -5502,7 +5898,29 @@
 				)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+		(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
+			(at 33.02 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP6002T-I/SN"
+			(at 33.02 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7377"
 			(at 33.02 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -5588,7 +6006,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 218.44 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5600,6 +6018,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 218.44 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-P08F2492V"
+			(at 218.44 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 218.44 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5690,6 +6130,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL21B474KBFNNNE"
+			(at 87.63 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13967"
+			(at 87.63 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e8436f65-ae47-4914-b718-02dc34f75a76")
 		)
@@ -5728,7 +6190,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "82"
 			(at 181.102 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5774,6 +6236,28 @@
 		)
 		(property "Specs" "0.1%"
 			(at 179.07 89.662 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PTFR0805B82R0N9"
+			(at 182.88 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C351544"
+			(at 182.88 86.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5854,6 +6338,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 91.44 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 91.44 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
 			(at 91.44 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -5946,6 +6452,28 @@
 				)
 			)
 		)
+		(property "MPN" "0805W8F1002T5E"
+			(at 59.69 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 59.69 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "36179929-fbf0-47f0-ab7a-65bcdf3c5458")
 		)
@@ -6003,7 +6531,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 228.6 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6015,6 +6543,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 228.6 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-P08F2492V"
+			(at 228.6 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 228.6 81.28 0)
 			(hide yes)
 			(show_name no)

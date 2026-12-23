@@ -9,6 +9,7 @@
   - https://forum.arduino.cc/t/warning-about-zmpt101b-voltage-sensor-modules-with-active-output/693258
   - line: https://www.digikey.ca/en/products/detail/vishay-dale/CRCW2512127KFKEG/1173717
   - burden: https://www.digikey.ca/en/products/detail/vishay-beyschlag-draloric-bc-components/MCA1206MD1000DP500/3883970
+    - fitted: RB1 82 ohm 0.1% (RESI PTFR0805B82R0N9), RB2 100 ohm 0.1% (UNI-ROYAL TC0525B1000T5G)
 - OpenEnergyMonitor (EMON)
   - links
     - https://github.com/openenergymonitor/emonVs
@@ -24,8 +25,8 @@
 
 - ZMCT/ZMPT source
   - https://a.co/d/7U0w1WT
-- ZMPT on LCSC
-  - https://www.lcsc.com/product-detail/Current-Sense-Transformers_ZHE-MING-LANG-XI-ZMPT101B_C111858.html?s_z=n_zmpt101b%2520
+- ZMPT101K, fitted as TR1 (same pins, ratio and isolation as the ZMPT101B)
+  - https://5krorwxhmqqirik.leadongcdn.com/ZMPT101K+specification-aidikBqoKomRilSkopqmikp.pdf
 - SCT-013-xxx source
   - https://a.co/d/iOVg5ov
 - current sensor used by EMON
@@ -44,8 +45,11 @@
   - https://www.digikey.ca/en/products/detail/stackpole-electronics-inc/RMCF1206FT24K9/1759803
 - op amp mcp4161
   - https://www.digikey.ca/en/products/detail/microchip-technology/MCP4161-104E-SN/1874204
-- op amp LM358BIDR
-  - https://www.digikey.ca/en/products/detail/texas-instruments/LM358BIDR/10715421
+- op amp MCP6002T-I/SN
+  - https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf
+- line res ERJ-P08F2492V 24.9K OHM 1% 1206 anti-surge
+  - https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf
+
 
 ### other options
 

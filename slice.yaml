@@ -2,7 +2,7 @@
 schema_version: '2.3'
 id: slice-vcac
 name: AC Voltage and Current Sensor
-summary: Isolated AC voltage (ZMPT101B) and non-invasive current (SCT-013) measurement slice.
+summary: Isolated AC voltage (ZMPT101K) and non-invasive current (SCT-013) measurement slice.
 category: sensing
 status: development
 hardware:
