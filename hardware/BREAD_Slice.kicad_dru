@@ -28,6 +28,16 @@
 	(condition "A.NetClass == 'Mains' && B.NetClass != 'Mains'")
 	(constraint creepage (min 5.6mm)))
 
+# Clearance and creepage rules compare copper on one layer only, so they do
+# not see the GND fill on one side of the 1.6 mm board under mains copper on
+# the other. The rule area "mains plan view" (F.Cu and B.Cu) is every mains
+# pad and track grown by 5.63 mm. It keeps fills out; this rule fails any
+# low-voltage track, via, pad or fill that reaches into it on either layer.
+# The area is a fixed outline: redraw it when mains copper moves.
+(rule "low-voltage copper in the mains plan view"
+	(condition "A.NetClass != 'Mains' && A.intersectsArea('mains plan view')")
+	(constraint disallow track via pad zone))
+
 # The board edge is SELV: what lies beyond it can be touched.
 (rule "mains to board edge"
 	(condition "A.NetClass == 'Mains'")
