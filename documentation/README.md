@@ -25,8 +25,8 @@
 
 - ZMCT/ZMPT source
   - https://a.co/d/7U0w1WT
-- ZMPT on LCSC
-  - https://www.lcsc.com/product-detail/Current-Sense-Transformers_ZHE-MING-LANG-XI-ZMPT101B_C111858.html?s_z=n_zmpt101b%2520
+- ZMPT101K, fitted as TR1 (same pins, ratio and isolation as the ZMPT101B)
+  - https://5krorwxhmqqirik.leadongcdn.com/ZMPT101K+specification-aidikBqoKomRilSkopqmikp.pdf
 - SCT-013-xxx source
   - https://a.co/d/iOVg5ov
 - current sensor used by EMON
@@ -49,8 +49,7 @@
   - https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf
 - line res ERJ-P08F2492V 24.9K OHM 1% 1206 anti-surge
   - https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf
-- voltage transformer ZMPT101K (same pins and ratio as the ZMPT101B)
-  - https://5krorwxhmqqirik.leadongcdn.com/ZMPT101K+specification-aidikBqoKomRilSkopqmikp.pdf
+
 
 ### other options
 
