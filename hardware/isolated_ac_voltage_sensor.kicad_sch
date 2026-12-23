@@ -8,10 +8,10 @@
 		(title "SLC_VCAC G3 r1")
 		(date "2026-12")
 		(rev "G3 r1")
-		(comment 1 "Voltage channel: resistor divider, ZMPT101B, LM358, MCP4161 gain")
+		(comment 1 "Voltage channel: resistor divider, ZMPT101K, MCP6002, MCP4161 gain")
 	)
 	(lib_symbols
-		(symbol "Amplifier_Operational:LM358"
+		(symbol "Amplifier_Operational:MCP6002-xSN"
 			(pin_names
 				(offset 0.127)
 			)
@@ -31,7 +31,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "LM358"
+			(property "Value" "MCP6002-xSN"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -53,7 +53,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+			(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -64,7 +64,7 @@
 					)
 				)
 			)
-			(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+			(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -107,7 +107,7 @@
 					)
 				)
 			)
-			(symbol "LM358_1_1"
+			(symbol "MCP6002-xSN_1_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -175,7 +175,7 @@
 					)
 				)
 			)
-			(symbol "LM358_2_1"
+			(symbol "MCP6002-xSN_2_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -243,7 +243,7 @@
 					)
 				)
 			)
-			(symbol "LM358_3_1"
+			(symbol "MCP6002-xSN_3_1"
 				(pin power_in line
 					(at -2.54 -7.62 90)
 					(length 3.81)
@@ -1924,7 +1924,7 @@
 		)
 		(uuid "3e446448-62ab-4210-b2b9-0a5263712e40")
 	)
-	(text "max \n2VAC @10% = 2v * 0.1\n	    = 0.2V\n\ntyp.\n0.96VAC @ 25% = 0.96V * 0.25\n		   = 0.24V\n\nmin\n0.05VAC @ 100% = 0.05 * 1\n			 = 0.05V"
+	(text "wiper, unloaded, V RMS (60Hz)\n\n250VAC, code 64:\n1.59V * 0.25 = 0.40V\n\n120VAC, code 128:\n0.76V * 0.50 = 0.38V\n\n9VAC, code 256: 0.06V"
 		(exclude_from_sim no)
 		(at 92.202 82.296 0)
 		(effects
@@ -1987,7 +1987,7 @@
 		)
 		(uuid "65e039db-a4df-4dc3-a404-ff94e8bee162")
 	)
-	(text "output max in \nat max attenuation:\n\n0.2V * 10 = 2V\nfinal = 0.5V to 4.5V\n\noutput typ. in \nat part attenuation\n0.24V * 10 = 2.4V\nfinal = 0.1V to 4.9V\n\noutput min at\nmin attenuation:\n\n0.05V * 10 = 0.5V\nfinal = 2V to 3V"
+	(text "output, simulated\n(MCP6002, 60Hz):\n\n250VAC, code 64:\n0.84V to 4.16V\n\n120VAC, code 128:\n1.18V to 3.82V\n\n120VAC, code 192:\n0.11V to 4.89V\n\n250VAC, code 128\nand above: clips"
 		(exclude_from_sim no)
 		(at 36.83 64.516 0)
 		(effects
@@ -2045,7 +2045,7 @@
 		)
 		(uuid "8bf2c4c6-1114-4ca1-97de-d55c78a27763")
 	)
-	(text "max at max atten.\n0.5V to 4.5V @10% \n= (0.5V to 4.5V) * 0.1\n= 0.05V to 0.45V\n\ntyp. at part. atten.\n1.54V to 3.46V @25% \n= (1.54V to 3.46V) * 0.25\n= 0.385 V to 0.865V\n\nmin at min atten.\n2.45V to 2.55V @100% \n= (2.45V to 2.55V) * 0.1\n= 2.45V to 2.55V"
+	(text "wiper peaks (60Hz),\nunloaded\n\n250VAC, code 64:\n0.06V to 1.19V\n\n120VAC, code 128:\n0.71V to 1.79V\n\n9VAC, code 256:\n2.42V to 2.58V"
 		(exclude_from_sim no)
 		(at 114.3 98.552 0)
 		(effects
@@ -2219,7 +2219,7 @@
 		)
 		(uuid "ddd9af8f-8305-4d84-aa74-67d47a46e18b")
 	)
-	(text "output max (200mV)\n= 2.5V -/+2V\n= 0.5V to 4.5V\n\noutput typ. (96mV) \n= 2.5V -/+0.96V\n= 1.54V to 3.46V\n\noutput min (7mV) \n= 2.5V -/+0.07V\n= 2.43V to 2.57V"
+	(text "stage 1 output, peaks,\nsimulated (60Hz)\n\n250VAC: 0.26-4.74V\n120VAC: 1.42-3.58V\n9VAC: 2.42-2.58V\n\nclips above 276VAC,\nworst case 249VAC"
 		(exclude_from_sim no)
 		(at 133.096 100.076 0)
 		(effects
@@ -3732,7 +3732,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 238.76 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -3754,7 +3754,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F2492T5E"
+		(property "MPN" "ERJ-P08F2492V"
 			(at 238.76 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -3996,7 +3996,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LM358")
+		(lib_id "Amplifier_Operational:MCP6002-xSN")
 		(at 57.15 67.31 0)
 		(mirror y)
 		(unit 2)
@@ -4017,7 +4017,7 @@
 				)
 			)
 		)
-		(property "Value" "LM358BIDR"
+		(property "Value" "MCP6002T-I/SN"
 			(at 53.848 62.484 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4038,7 +4038,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm358b.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
 			(at 57.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4049,7 +4049,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+		(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
 			(at 57.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4060,7 +4060,7 @@
 				)
 			)
 		)
-		(property "MPN" "LM358BIDR"
+		(property "MPN" "MCP6002T-I/SN"
 			(at 57.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4071,7 +4071,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C7377"
 			(at 57.15 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4218,7 +4218,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LM358")
+		(lib_id "Amplifier_Operational:MCP6002-xSN")
 		(at 129.54 83.82 180)
 		(unit 1)
 		(body_style 1)
@@ -4238,7 +4238,7 @@
 				)
 			)
 		)
-		(property "Value" "LM358BIDR"
+		(property "Value" "MCP6002T-I/SN"
 			(at 124.714 87.884 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4259,7 +4259,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm358b.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
 			(at 129.54 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -4270,7 +4270,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+		(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
 			(at 129.54 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -4281,7 +4281,7 @@
 				)
 			)
 		)
-		(property "MPN" "LM358BIDR"
+		(property "MPN" "MCP6002T-I/SN"
 			(at 129.54 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -4292,7 +4292,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C7377"
 			(at 129.54 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -5175,7 +5175,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 248.92 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5197,7 +5197,7 @@
 				)
 			)
 		)
-		(property "Specs" " 1/4W 1% 2512"
+		(property "Specs" "0.66W 1% 1206"
 			(at 248.158 78.994 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5207,7 +5207,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F2492T5E"
+		(property "MPN" "ERJ-P08F2492V"
 			(at 248.92 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5673,7 +5673,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 208.28 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5695,7 +5695,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F2492T5E"
+		(property "MPN" "ERJ-P08F2492V"
 			(at 208.28 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5755,7 +5755,7 @@
 				)
 			)
 		)
-		(property "Value" "ZMPT101B"
+		(property "Value" "ZMPT101K"
 			(at 194.31 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5776,7 +5776,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://github.com/feastorg/Slice_VCAC/blob/main/documentation/ZMPT101B.pdf"
+		(property "Datasheet" "https://5krorwxhmqqirik.leadongcdn.com/ZMPT101K+specification-aidikBqoKomRilSkopqmikp.pdf"
 			(at 192.405 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -5798,7 +5798,7 @@
 				)
 			)
 		)
-		(property "MPN" "ZMPT101B"
+		(property "MPN" "ZMPT101K"
 			(at 194.31 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -5842,7 +5842,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LM358")
+		(lib_id "Amplifier_Operational:MCP6002-xSN")
 		(at 33.02 93.98 0)
 		(mirror y)
 		(unit 3)
@@ -5864,7 +5864,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LM358BIDR"
+		(property "Value" "MCP6002T-I/SN"
 			(at 33.782 99.06 90)
 			(hide yes)
 			(show_name no)
@@ -5887,7 +5887,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm358b.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
 			(at 33.02 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -5898,7 +5898,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+		(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
 			(at 33.02 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -5909,7 +5909,7 @@
 				)
 			)
 		)
-		(property "MPN" "LM358BIDR"
+		(property "MPN" "MCP6002T-I/SN"
 			(at 33.02 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -5920,7 +5920,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C7377"
 			(at 33.02 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -6006,7 +6006,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 218.44 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6028,7 +6028,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F2492T5E"
+		(property "MPN" "ERJ-P08F2492V"
 			(at 218.44 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6244,7 +6244,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1000T5E"
+		(property "MPN" "TC0525B1000T5G"
 			(at 182.88 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -6255,7 +6255,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17408"
+		(property "LCSC" "C2988934"
 			(at 182.88 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -6531,7 +6531,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
 			(at 228.6 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6553,7 +6553,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F2492T5E"
+		(property "MPN" "ERJ-P08F2492V"
 			(at 228.6 81.28 0)
 			(hide yes)
 			(show_name no)

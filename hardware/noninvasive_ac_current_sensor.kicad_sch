@@ -8,10 +8,10 @@
 		(title "SLC_VCAC G3 r1")
 		(date "2026-12")
 		(rev "G3 r1")
-		(comment 1 "Current channel: ZMCT103C or SCT-013 jack, LM358, MCP4161 gain")
+		(comment 1 "Current channel: ZMCT103C or SCT-013 jack, MCP6002, MCP4161 gain")
 	)
 	(lib_symbols
-		(symbol "Amplifier_Operational:LM358"
+		(symbol "Amplifier_Operational:MCP6002-xSN"
 			(pin_names
 				(offset 0.127)
 			)
@@ -31,7 +31,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "LM358"
+			(property "Value" "MCP6002-xSN"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -53,7 +53,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+			(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -64,7 +64,7 @@
 					)
 				)
 			)
-			(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+			(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -107,7 +107,7 @@
 					)
 				)
 			)
-			(symbol "LM358_1_1"
+			(symbol "MCP6002-xSN_1_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -175,7 +175,7 @@
 					)
 				)
 			)
-			(symbol "LM358_2_1"
+			(symbol "MCP6002-xSN_2_1"
 				(polyline
 					(pts
 						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
@@ -243,7 +243,7 @@
 					)
 				)
 			)
-			(symbol "LM358_3_1"
+			(symbol "MCP6002-xSN_3_1"
 				(pin power_in line
 					(at -2.54 -7.62 90)
 					(length 3.81)
@@ -2387,7 +2387,7 @@
 		)
 		(uuid "64935ffb-e266-474d-84e0-45308d1aa325")
 	)
-	(text "*NOTE: this means we cannot amplify this first stage more than 2.5.\nwe should set around 2.0-2.3 to maximize amplification potential\nfor smaller signals without risking saturation of the amp."
+	(text "*NOTE: with 100ohm burden and the 5k bias source this stage's 60Hz\ngain is 2.0. It clips above 8.5A through TR2 (17A with an\nSCT-013-000), simulated with the MCP6002 on 5V."
 		(exclude_from_sim no)
 		(at 261.62 73.152 0)
 		(effects
@@ -4071,7 +4071,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LM358")
+		(lib_id "Amplifier_Operational:MCP6002-xSN")
 		(at 64.77 74.93 0)
 		(mirror y)
 		(unit 2)
@@ -4092,7 +4092,7 @@
 				)
 			)
 		)
-		(property "Value" "LM358BIDR"
+		(property "Value" "MCP6002T-I/SN"
 			(at 61.722 70.358 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4113,7 +4113,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm358b.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
 			(at 64.77 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4124,7 +4124,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+		(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
 			(at 64.77 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4135,7 +4135,7 @@
 				)
 			)
 		)
-		(property "MPN" "LM358BIDR"
+		(property "MPN" "MCP6002T-I/SN"
 			(at 64.77 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4146,7 +4146,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C7377"
 			(at 64.77 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4472,7 +4472,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1000T5E"
+		(property "MPN" "TC0525B1000T5G"
 			(at 190.5 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4483,7 +4483,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17408"
+		(property "LCSC" "C2988934"
 			(at 190.5 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4510,7 +4510,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LM358")
+		(lib_id "Amplifier_Operational:MCP6002-xSN")
 		(at 41.91 97.79 0)
 		(mirror y)
 		(unit 3)
@@ -4533,7 +4533,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LM358BIDR"
+		(property "Value" "MCP6002T-I/SN"
 			(at 43.18 99.0599 0)
 			(hide yes)
 			(show_name no)
@@ -4556,7 +4556,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm358b.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
 			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -4567,7 +4567,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+		(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
 			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -4578,7 +4578,7 @@
 				)
 			)
 		)
-		(property "MPN" "LM358BIDR"
+		(property "MPN" "MCP6002T-I/SN"
 			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -4589,7 +4589,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C7377"
 			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -5975,7 +5975,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:LM358")
+		(lib_id "Amplifier_Operational:MCP6002-xSN")
 		(at 137.16 83.82 180)
 		(unit 1)
 		(body_style 1)
@@ -5995,7 +5995,7 @@
 				)
 			)
 		)
-		(property "Value" "LM358BIDR"
+		(property "Value" "MCP6002T-I/SN"
 			(at 131.826 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6016,7 +6016,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm358b.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"
 			(at 137.16 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -6027,7 +6027,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+		(property "Description" "1MHz, Low-Power Op Amp, SOIC-8"
 			(at 137.16 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -6038,7 +6038,7 @@
 				)
 			)
 		)
-		(property "MPN" "LM358BIDR"
+		(property "MPN" "MCP6002T-I/SN"
 			(at 137.16 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -6049,7 +6049,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C7377"
 			(at 137.16 83.82 0)
 			(hide yes)
 			(show_name no)
