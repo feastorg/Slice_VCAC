@@ -78,7 +78,7 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | ESTOP_IN | E-stop input, LOW = stop; bus pin 6 through R23 (1k), R22 (100k) to GND on the Nano side, no pull-up |
+| D2 | ESTOP_IN | E-stop input, LOW = stop; bus pin 6 through R23 (1k), with R22 (100k) to GND, the buffer U6 and R26 (1k) |
 | D3 | INT | bus pin 7 |
 | D4 | SYNC | bus pin 8 |
 | D5 | LED | WS2812B status LED |
@@ -97,7 +97,7 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   and Current Sensor / SLC_VCAC / G3 r1 11-2026".
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
-- Hand parts: A1, D1, F1, J1-J3, R9-R13, R23, TR1, TR2, U3 and U5. The
+- Hand parts: A1, D1, F1, J1-J3, R9-R13, TR1, TR2, U3 and U5. The
   others are JLC's, all on the back.
 - Tested: no bench records.
 - Known limits, simulated with `python3 hardware/sim/check.py` and not measured
@@ -186,8 +186,8 @@ USB into a Slice there. Unplug it before you switch the Loaf off: other Slices m
 
 Firmware: none yet (`firmware/` is a placeholder).
 
-**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
-Slice that drives it high keeps every Slice running. Do not run example sketches that use
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U6 keeps such a sketch from
+holding the other Slices at run, but this Slice would no longer see a stop. Do not run example sketches that use
 pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
 ([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
