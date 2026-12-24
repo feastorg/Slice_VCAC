@@ -180,6 +180,10 @@ about +17 to -12%:
    The Nano samples one input after the other: at its usual ADC clock that is
    about 0.1 ms, or 2.2 degrees at 60 Hz.
 
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at most), so it
+stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an unpowered Loaf: do not plug
+USB into a Slice there. Unplug it before you switch the Loaf off: other Slices may lack this protection.
+
 Firmware: none yet (`firmware/` is a placeholder).
 
 **D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
