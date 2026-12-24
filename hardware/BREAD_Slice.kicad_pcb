@@ -11346,7 +11346,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C865524"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")

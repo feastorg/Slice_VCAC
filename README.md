@@ -97,8 +97,8 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   and Current Sensor / SLC_VCAC / G3 r1 11-2026".
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
-- Hand parts: A1, D1, F1, J1-J3, R9-R13, R23, RB2, TR1, TR2, U3 and
-  U5. The others are JLC's, all on the back.
+- Hand parts: A1, D1, F1, J1-J3, R9-R13, R23, TR1, TR2, U3 and U5. The
+  others are JLC's, all on the back.
 - Tested: no bench records.
 - Known limits, simulated with `python3 hardware/sim/check.py` and not measured
   (MCP6002 on 5 V):
@@ -111,11 +111,14 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
     tolerances: 9.5 A, 13.4 A peak, and 19 A, 26.8 A peak. A current with sharp
     peaks clips at a lower RMS: at a crest factor of 3, about 4.7 A through TR2. The
     first stage sets these limits; the gain pots follow it and cannot raise them.
+    The SCT-013-000's ±3% is specified from 10 A up only, so below that check it
+    against a meter.
   - Harmonics, against 60 Hz: 3rd 1.00, 7th 0.97, 15th 0.87, 25th 0.71.
-  - Phase between the two channels, calculated: up to 2.7 degrees at 60 Hz with
-    equal codes from 64 to 128, before calibration. I took 5% for the C0G
-    capacitors, 1% for the resistors and -30 to +10% for the 4.7 uF ones; the
-    -30% is my allowance for voltage, temperature and age.
+  - Phase between the two channels, calculated: up to 4.2 degrees at 60 Hz and 4.9
+    at 50 Hz with equal codes from 64 to 128, before calibration. I took 5% for the
+    C0G capacitors, 1% for the resistors, 80k to 120k for the pots and -40 to +10%
+    for the 4.7 uF ones; the -40% is my allowance for tolerance, voltage,
+    temperature and age.
 - Line to neutral, as drawn, on one layer: 2.113 mm at the least (the neutral
   track to R13's via), and 2.6 mm between J2's pads, ahead of F1. That meets the
   1.5 mm for category II, not the 3.0 mm for category III. Between J2 and TR1 the
@@ -167,10 +170,13 @@ about +17 to -12%:
 1. Choose the codes first. Code 96 clips neither output at 275 VAC and 9 A with
    every part at its worst; at code 144 both do.
 2. Wait 2 s after power-up and after every change of a code: the 4.7 uF
-   capacitors must settle first (1 s to within 6 mV, simulated).
+   capacitors must settle first (after 1 s up to 18 mV is left, after 2 s under
+   1 mV, simulated).
 3. Measure the voltage and the current with a true-RMS meter on a plain resistive
    load, such as a heater, and store one factor for each channel and code.
-4. For power, store the phase shift between the channels on the same load too.
+4. For power, store the phase shift between the channels on the same load too, for
+   the codes you use: with them it moves by up to 2.5 degrees at 60 Hz and 2.9 at
+   50 Hz.
    The Nano samples one input after the other: at its usual ADC clock that is
    about 0.1 ms, or 2.2 degrees at 60 Hz.
 
