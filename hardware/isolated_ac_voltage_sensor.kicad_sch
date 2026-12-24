@@ -1924,7 +1924,7 @@
 		)
 		(uuid "3e446448-62ab-4210-b2b9-0a5263712e40")
 	)
-	(text "wiper, unloaded, V RMS (60Hz)\n\n250VAC, code 64:\n1.30V * 0.25 = 0.33V\n\n120VAC, code 128:\n0.62V * 0.50 = 0.31V\n\n9VAC, code 256: 0.05V"
+	(text "wiper, unloaded, V RMS (60Hz)\n\n250VAC, code 64:\n1.19V * 0.25 = 0.30V\n\n120VAC, code 128:\n0.57V * 0.50 = 0.29V\n\n9VAC, code 256: 0.04V"
 		(exclude_from_sim no)
 		(at 92.202 82.296 0)
 		(effects
@@ -1936,7 +1936,7 @@
 		)
 		(uuid "4071b157-78dc-49f5-9245-bca15ac54db0")
 	)
-	(text "Av = -Rf / Ri\nAv = -100/10\nAv = -10 V/V\n\nfc = sqrt((33.86)*106.1)\nfc = 59.94 Hz"
+	(text "Av = -(Rf + 5k of bias) / Ri\nAv = -(68 + 5)/10\nAv = -7.3 V/V\n\nPasses 3.4Hz to 2.3kHz\n(mains and its harmonics)"
 		(exclude_from_sim no)
 		(at 171.196 101.854 0)
 		(effects
@@ -1987,7 +1987,7 @@
 		)
 		(uuid "65e039db-a4df-4dc3-a404-ff94e8bee162")
 	)
-	(text "output, simulated\n(MCP6002, 60Hz):\n\n250VAC, code 64:\n1.14V to 3.86V\n\n120VAC, code 128:\n1.42V to 3.58V\n\n120VAC, code 192:\n0.54V to 4.46V\n\n250VAC, code 128:\n0.24V to 4.75V"
+	(text "output, simulated\n(MCP6002, 60Hz):\n\n250VAC, code 64:\n1.51V to 3.49V\n\n250VAC, code 96:\n1.22V to 3.78V\n\n250VAC, code 128:\n0.87V to 4.13V\n\n120VAC, code 192:\n1.07V to 3.93V"
 		(exclude_from_sim no)
 		(at 36.83 64.516 0)
 		(effects
@@ -2011,7 +2011,7 @@
 		)
 		(uuid "6f2ed7ce-8328-4764-9acd-ef055ef4d130")
 	)
-	(text "fc_l = 1/(2*PI*10kOhm*0.47uF) \nfc_l = 1/[2*PI*1*(10^4)0.47*(10^-6)] \nfc_l = 33.86Hz"
+	(text "fc_l = 1/(2*PI*10kOhm*4.7uF) \nfc_l = 3.4Hz: low, to keep\nthe phase at 60Hz steady"
 		(exclude_from_sim no)
 		(at 170.688 71.12 0)
 		(effects
@@ -2045,7 +2045,7 @@
 		)
 		(uuid "8bf2c4c6-1114-4ca1-97de-d55c78a27763")
 	)
-	(text "wiper peaks (60Hz),\nunloaded\n\n250VAC, code 64:\n0.16V to 1.09V\n\n120VAC, code 128:\n0.81V to 1.69V\n\n9VAC, code 256:\n2.43V to 2.57V"
+	(text "wiper peaks (60Hz),\nunloaded\n\n250VAC, code 64:\n0.20V to 1.05V\n\n120VAC, code 128:\n0.85V to 1.65V\n\n9VAC, code 256:\n2.44V to 2.56V"
 		(exclude_from_sim no)
 		(at 114.3 98.552 0)
 		(effects
@@ -2125,7 +2125,7 @@
 		)
 		(uuid "a3bff00a-9723-4b99-8f28-61fc9285d66c")
 	)
-	(text "fc_h = 1/(2*PI*100kOhm*15nF) \nfc_h = 1/[2*PI*1*(10^5)*15*(10^-9)] \nfc_h = 106.1Hz"
+	(text "fc_h = 1/(2*PI*68kOhm*1nF) \nfc_h = 1/[2*PI*68*(10^3)*1*(10^-9)] \nfc_h = 2.3kHz"
 		(exclude_from_sim no)
 		(at 147.066 58.42 0)
 		(effects
@@ -2219,7 +2219,7 @@
 		)
 		(uuid "ddd9af8f-8305-4d84-aa74-67d47a46e18b")
 	)
-	(text "stage 1 output, peaks,\nsimulated (60Hz)\n\n250VAC: 0.66-4.34V\n120VAC: 1.62-3.38V\n9VAC: 2.43-2.57V\n\nclips above 336VAC,\nworst case 303VAC"
+	(text "stage 1 output, peaks,\nsimulated (60Hz)\n\n250VAC: 0.82-4.18V\n120VAC: 1.69-3.31V\n9VAC: 2.44-2.56V\n\nclips above 366VAC,\nworst case 344VAC"
 		(exclude_from_sim no)
 		(at 133.096 100.076 0)
 		(effects
@@ -3813,7 +3813,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "68k"
 			(at 55.88 91.694 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3856,7 +3856,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1003T5E"
+		(property "MPN" "0805W8F6802T5E"
 			(at 55.88 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3867,7 +3867,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C149504"
+		(property "LCSC" "C17801"
 			(at 55.88 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3915,7 +3915,7 @@
 				)
 			)
 		)
-		(property "Value" "15n 50V X7R"
+		(property "Value" "1n 50V C0G"
 			(at 129.54 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3958,7 +3958,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB153"
+		(property "MPN" "TCC0805COG102J500BT"
 			(at 129.54 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -3969,7 +3969,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107143"
+		(property "LCSC" "C376861"
 			(at 129.54 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4539,7 +4539,7 @@
 				)
 			)
 		)
-		(property "Value" "470n 25V X7R"
+		(property "Value" "4.7u 16V X7R"
 			(at 165.1 77.216 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4582,7 +4582,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B474KBFNNNE"
+		(property "MPN" "CL21B475KOFNNNE"
 			(at 165.1 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4593,7 +4593,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13967"
+		(property "LCSC" "C107365"
 			(at 165.1 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4951,7 +4951,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "68k"
 			(at 129.54 62.484 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4994,7 +4994,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1003T5E"
+		(property "MPN" "0805W8F6802T5E"
 			(at 129.54 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5005,7 +5005,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C149504"
+		(property "LCSC" "C17801"
 			(at 129.54 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5368,7 +5368,7 @@
 				)
 			)
 		)
-		(property "Value" "15n 50V X7R"
+		(property "Value" "1n 50V C0G"
 			(at 55.88 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5411,7 +5411,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB153"
+		(property "MPN" "TCC0805COG102J500BT"
 			(at 55.88 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -5422,7 +5422,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107143"
+		(property "LCSC" "C376861"
 			(at 55.88 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -6087,7 +6087,7 @@
 				)
 			)
 		)
-		(property "Value" "470n 25V X7R"
+		(property "Value" "4.7u 16V X7R"
 			(at 87.63 65.786 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6130,7 +6130,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B474KBFNNNE"
+		(property "MPN" "CL21B475KOFNNNE"
 			(at 87.63 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6141,7 +6141,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13967"
+		(property "LCSC" "C107365"
 			(at 87.63 69.85 0)
 			(hide yes)
 			(show_name no)

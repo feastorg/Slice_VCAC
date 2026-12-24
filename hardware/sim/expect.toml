@@ -57,93 +57,101 @@ pins = ["1", "2"]
 # ---- 250 VAC, code 64: A0 as in the README, and the first stage
 [[case]]
 name = "v250_64"
-analysis = ".tran 50u 0.6 0.4 50u"
+analysis = ".tran 50u 1.8 1.7 50u"
 alter = ["alterparam vac = 250", "alterparam code = 64", "reset"]
 
 [[measure]]
 case = "v250_64"
 name = "low"
 meas = "min v(volt1)"
-expect = 1.14
+expect = 1.51
 atol = 0.02
 
 [[measure]]
 case = "v250_64"
 name = "high"
 meas = "max v(volt1)"
-expect = 3.86
+expect = 3.49
 atol = 0.02
 
 [[measure]]
 case = "v250_64"
 name = "stage1_low"
 meas = "min v(v_pa)"
-expect = 0.66
+expect = 0.82
 atol = 0.02
 
 [[measure]]
 case = "v250_64"
 name = "stage1_high"
 meas = "max v(v_pa)"
-expect = 4.34
+expect = 4.18
 atol = 0.02
 
-# ---- 120 VAC, code 128
+# ---- 250 VAC, code 96
 [[case]]
-name = "v120_128"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam vac = 120", "alterparam code = 128", "reset"]
+name = "v250_96"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam vac = 250", "alterparam code = 96", "reset"]
 
 [[measure]]
-case = "v120_128"
+case = "v250_96"
 name = "low"
 meas = "min v(volt1)"
-expect = 1.42
+expect = 1.22
 atol = 0.02
 
 [[measure]]
-case = "v120_128"
+case = "v250_96"
 name = "high"
 meas = "max v(volt1)"
-expect = 3.58
+expect = 3.78
 atol = 0.02
 
 # ---- 250 VAC, code 128
 [[case]]
 name = "v250_128"
-analysis = ".tran 50u 0.6 0.4 50u"
+analysis = ".tran 50u 1.8 1.7 50u"
 alter = ["alterparam vac = 250", "alterparam code = 128", "reset"]
 
 [[measure]]
 case = "v250_128"
 name = "low"
 meas = "min v(volt1)"
-expect = 0.24
+expect = 0.87
 atol = 0.02
 
 [[measure]]
 case = "v250_128"
 name = "high"
 meas = "max v(volt1)"
-expect = 4.75
+expect = 4.13
 atol = 0.02
 
-# ---- 250 VAC +10 %, code 128: the output clips
+# ---- 120 VAC, code 192
 [[case]]
-name = "v275_128"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam vac = 275", "alterparam code = 128", "reset"]
+name = "v120_192"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam vac = 120", "alterparam code = 192", "reset"]
 
 [[measure]]
-case = "v275_128"
+case = "v120_192"
 name = "low"
 meas = "min v(volt1)"
-max = 0.03  # at the rail
+expect = 1.07
+atol = 0.02
+
+[[measure]]
+case = "v120_192"
+name = "high"
+meas = "max v(volt1)"
+expect = 3.93
+atol = 0.02
 
 # ---- 120 VAC, code 256: the output clips
 [[case]]
 name = "v120_256"
-analysis = ".tran 50u 0.6 0.4 50u"
+analysis = ".tran 50u 1.8 1.7 50u"
 alter = ["alterparam vac = 120", "alterparam code = 256", "reset"]
 
 [[measure]]
@@ -152,122 +160,306 @@ name = "low"
 meas = "min v(volt1)"
 max = 0.03  # at the rail
 
-# ---- The first stage just below its limit at 60 Hz
+# ---- 10 A through TR2, code 96: A2 as in the README
 [[case]]
-name = "v334_60"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam vac = 334", "alterparam f = 60", "reset"]
+name = "i10_96"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam iac = 10", "alterparam code = 96", "reset"]
 
 [[measure]]
-case = "v334_60"
+case = "i10_96"
+name = "low"
+meas = "min v(curr1)"
+expect = 0.63
+atol = 0.02
+
+[[measure]]
+case = "i10_96"
+name = "high"
+meas = "max v(curr1)"
+expect = 4.37
+atol = 0.02
+
+# ---- 5 A, code 128
+[[case]]
+name = "i5_128"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam iac = 5", "alterparam code = 128", "reset"]
+
+[[measure]]
+case = "i5_128"
+name = "low"
+meas = "min v(curr1)"
+expect = 1.31
+atol = 0.02
+
+[[measure]]
+case = "i5_128"
+name = "high"
+meas = "max v(curr1)"
+expect = 3.69
+atol = 0.02
+
+# ---- 1.4 A, code 256
+[[case]]
+name = "i1_4_256"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam iac = 1.4", "alterparam code = 256", "reset"]
+
+[[measure]]
+case = "i1_4_256"
+name = "low"
+meas = "min v(curr1)"
+expect = 0.19
+atol = 0.02
+
+[[measure]]
+case = "i1_4_256"
+name = "high"
+meas = "max v(curr1)"
+expect = 4.81
+atol = 0.02
+
+# ---- The voltage channel's first stage just below its limit
+[[case]]
+name = "v366"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam vac = 366", "reset"]
+
+[[measure]]
+case = "v366"
 name = "stage1_low"
 meas = "min v(v_pa)"
 min = 0.03  # not at the rail yet
 
 # ---- and just above it
 [[case]]
-name = "v338_60"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam vac = 338", "alterparam f = 60", "reset"]
+name = "v370"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam vac = 370", "reset"]
 
 [[measure]]
-case = "v338_60"
+case = "v370"
 name = "stage1_low"
 meas = "min v(v_pa)"
 max = 0.03  # at the rail
 
-# ---- The first stage just below its limit at 50 Hz
+# ---- The current channel's first stage just below its limit
 [[case]]
-name = "v338_50"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam vac = 338", "alterparam f = 50", "reset"]
+name = "i10_0"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam iac = 10", "reset"]
 
 [[measure]]
-case = "v338_50"
+case = "i10_0"
 name = "stage1_low"
-meas = "min v(v_pa)"
+meas = "min v(i_pa)"
 min = 0.03  # not at the rail yet
 
 # ---- and just above it
 [[case]]
-name = "v342_50"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam vac = 342", "alterparam f = 50", "reset"]
+name = "i10_2"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam iac = 10.2", "reset"]
 
 [[measure]]
-case = "v342_50"
+case = "i10_2"
 name = "stage1_low"
+meas = "min v(i_pa)"
+max = 0.03  # at the rail
+
+# ---- Every part at its worst tolerance and a 4.9 V rail: 344 VAC and 9.5 A
+[[case]]
+name = "worst_below"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam vac = 344", "alterparam iac = 9.5", "alterparam vcc = 4.9", "reset", "alter R7 = 68.68k", "alter R8 = 9.9k", "alter RB1 = 82.082", "alter C8 = 0.95n", "alter R5 = 10.1k", "alter R6 = 9.9k", "alter R1 = 68.68k", "alter R4 = 9.9k", "alter C6 = 0.95n", "alter R2 = 10.1k", "alter R3 = 9.9k", "alter R9 = 24651", "alter R10 = 24651", "alter R11 = 24651", "alter R12 = 24651", "alter R13 = 24651", "alter R20 = 30.3k", "alter R21 = 9.9k", "alter RB2 = 49.95", "alter C14 = 2.09n", "alter R18 = 10.1k", "alter R19 = 9.9k", "alter R14 = 68.68k", "alter R17 = 9.9k", "alter C12 = 0.95n", "alter R15 = 10.1k", "alter R16 = 9.9k"]
+
+[[measure]]
+case = "worst_below"
+name = "v_stage1"
+meas = "min v(v_pa)"
+min = 0.03  # not at the rail yet
+
+[[measure]]
+case = "worst_below"
+name = "i_stage1"
+meas = "min v(i_pa)"
+min = 0.03  # not at the rail yet
+
+# ---- and just above, 348 VAC and 9.7 A
+[[case]]
+name = "worst_above"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam vac = 348", "alterparam iac = 9.7", "alterparam vcc = 4.9", "reset", "alter R7 = 68.68k", "alter R8 = 9.9k", "alter RB1 = 82.082", "alter C8 = 0.95n", "alter R5 = 10.1k", "alter R6 = 9.9k", "alter R1 = 68.68k", "alter R4 = 9.9k", "alter C6 = 0.95n", "alter R2 = 10.1k", "alter R3 = 9.9k", "alter R9 = 24651", "alter R10 = 24651", "alter R11 = 24651", "alter R12 = 24651", "alter R13 = 24651", "alter R20 = 30.3k", "alter R21 = 9.9k", "alter RB2 = 49.95", "alter C14 = 2.09n", "alter R18 = 10.1k", "alter R19 = 9.9k", "alter R14 = 68.68k", "alter R17 = 9.9k", "alter C12 = 0.95n", "alter R15 = 10.1k", "alter R16 = 9.9k"]
+
+[[measure]]
+case = "worst_above"
+name = "v_stage1"
 meas = "min v(v_pa)"
 max = 0.03  # at the rail
 
-# ---- Every part at its worst tolerance and a 4.9 V rail
+[[measure]]
+case = "worst_above"
+name = "i_stage1"
+meas = "min v(i_pa)"
+max = 0.03  # at the rail
+
+# ---- 250 VAC +10 % and 9 A, code 96, the same worst case and pots of 80 kohm: neither output clips
 [[case]]
-name = "v_worst_301"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam vac = 301", "alterparam vcc = 4.9", "reset", "alter R7 = 101k", "alter R8 = 9.9k", "alter RB1 = 82.082", "alter C10 = 517n", "alter C8 = 13.5n", "alter R5 = 10.1k", "alter R6 = 9.9k", "alter R9 = 24651", "alter R10 = 24651", "alter R11 = 24651", "alter R12 = 24651", "alter R13 = 24651"]
+name = "pot_96"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam vac = 275", "alterparam iac = 9", "alterparam vcc = 4.9", "alterparam code = 96", "alterparam rab = 80k", "reset", "alter R7 = 68.68k", "alter R8 = 9.9k", "alter RB1 = 82.082", "alter C8 = 0.95n", "alter R5 = 10.1k", "alter R6 = 9.9k", "alter R1 = 68.68k", "alter R4 = 9.9k", "alter C6 = 0.95n", "alter R2 = 10.1k", "alter R3 = 9.9k", "alter R9 = 24651", "alter R10 = 24651", "alter R11 = 24651", "alter R12 = 24651", "alter R13 = 24651", "alter R20 = 30.3k", "alter R21 = 9.9k", "alter RB2 = 49.95", "alter C14 = 2.09n", "alter R18 = 10.1k", "alter R19 = 9.9k", "alter R14 = 68.68k", "alter R17 = 9.9k", "alter C12 = 0.95n", "alter R15 = 10.1k", "alter R16 = 9.9k"]
 
 [[measure]]
-case = "v_worst_301"
-name = "stage1_low"
-meas = "min v(v_pa)"
+case = "pot_96"
+name = "a0_low"
+meas = "min v(volt1)"
 min = 0.03
 
-# ---- and just above the limit, 303 V
-[[case]]
-name = "v_worst_306"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam vac = 306", "alterparam vcc = 4.9", "reset", "alter R7 = 101k", "alter R8 = 9.9k", "alter RB1 = 82.082", "alter C10 = 517n", "alter C8 = 13.5n", "alter R5 = 10.1k", "alter R6 = 9.9k", "alter R9 = 24651", "alter R10 = 24651", "alter R11 = 24651", "alter R12 = 24651", "alter R13 = 24651"]
+[[measure]]
+case = "pot_96"
+name = "a0_high"
+meas = "max v(volt1)"
+max = 4.87
 
 [[measure]]
-case = "v_worst_306"
-name = "stage1_low"
-meas = "min v(v_pa)"
-max = 0.03
-
-# ---- 8.4 A through TR2
-[[case]]
-name = "i8_4"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam iac = 8.4", "reset"]
-
-[[measure]]
-case = "i8_4"
-name = "stage1_low"
-meas = "min v(i_pa)"
+case = "pot_96"
+name = "a2_low"
+meas = "min v(curr1)"
 min = 0.03
 
-# ---- 8.7 A: clipped
+[[measure]]
+case = "pot_96"
+name = "a2_high"
+meas = "max v(curr1)"
+max = 4.87
+
+# ---- Code 144: both outputs clip
 [[case]]
-name = "i8_7"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam iac = 8.7", "reset"]
+name = "pot_144"
+analysis = ".tran 50u 1.8 1.7 50u"
+alter = ["alterparam vac = 275", "alterparam iac = 9", "alterparam vcc = 4.9", "alterparam code = 144", "alterparam rab = 80k", "reset", "alter R7 = 68.68k", "alter R8 = 9.9k", "alter RB1 = 82.082", "alter C8 = 0.95n", "alter R5 = 10.1k", "alter R6 = 9.9k", "alter R1 = 68.68k", "alter R4 = 9.9k", "alter C6 = 0.95n", "alter R2 = 10.1k", "alter R3 = 9.9k", "alter R9 = 24651", "alter R10 = 24651", "alter R11 = 24651", "alter R12 = 24651", "alter R13 = 24651", "alter R20 = 30.3k", "alter R21 = 9.9k", "alter RB2 = 49.95", "alter C14 = 2.09n", "alter R18 = 10.1k", "alter R19 = 9.9k", "alter R14 = 68.68k", "alter R17 = 9.9k", "alter C12 = 0.95n", "alter R15 = 10.1k", "alter R16 = 9.9k"]
 
 [[measure]]
-case = "i8_7"
-name = "stage1_low"
-meas = "min v(i_pa)"
-max = 0.03
-
-# ---- Worst tolerances and a 4.9 V rail
-[[case]]
-name = "i_worst_7_7"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam iac = 7.7", "alterparam vcc = 4.9", "reset", "alter R20 = 22.22k", "alter R21 = 9.9k", "alter RB2 = 100.1", "alter C16 = 517n", "alter C14 = 61.2n", "alter R18 = 10.1k", "alter R19 = 9.9k"]
+case = "pot_144"
+name = "a0_low"
+meas = "min v(volt1)"
+max = 0.03  # at the rail
 
 [[measure]]
-case = "i_worst_7_7"
-name = "stage1_low"
-meas = "min v(i_pa)"
-min = 0.03
+case = "pot_144"
+name = "a2_low"
+meas = "min v(curr1)"
+max = 0.03  # at the rail
 
-# ---- and above the limit, 7.8 A
+# ---- Harmonics against 60 Hz: 3rd, 7th, 15th and 25th
 [[case]]
-name = "i_worst_8"
-analysis = ".tran 50u 0.6 0.4 50u"
-alter = ["alterparam iac = 8.0", "alterparam vcc = 4.9", "reset", "alter R20 = 22.22k", "alter R21 = 9.9k", "alter RB2 = 100.1", "alter C16 = 517n", "alter C14 = 61.2n", "alter R18 = 10.1k", "alter R19 = 9.9k"]
+name = "harmonics"
+analysis = ".ac lin 200 30 6000"
+alter = ["alterparam code = 128", "reset"]
 
 [[measure]]
-case = "i_worst_8"
-name = "stage1_low"
-meas = "min v(i_pa)"
-max = 0.03
+case = "harmonics"
+name = "v_60"
+meas = "find vm(volt1) at=60"
+
+[[measure]]
+case = "harmonics"
+name = "v_180"
+meas = "find vm(volt1) at=180"
+
+[[measure]]
+case = "harmonics"
+name = "v_h3"
+expr = "v_180 / v_60"
+expect = 0.996
+atol = 0.01
+
+[[measure]]
+case = "harmonics"
+name = "v_420"
+meas = "find vm(volt1) at=420"
+
+[[measure]]
+case = "harmonics"
+name = "v_h7"
+expr = "v_420 / v_60"
+expect = 0.971
+atol = 0.01
+
+[[measure]]
+case = "harmonics"
+name = "v_900"
+meas = "find vm(volt1) at=900"
+
+[[measure]]
+case = "harmonics"
+name = "v_h15"
+expr = "v_900 / v_60"
+expect = 0.875
+atol = 0.01
+
+[[measure]]
+case = "harmonics"
+name = "v_1500"
+meas = "find vm(volt1) at=1500"
+
+[[measure]]
+case = "harmonics"
+name = "v_h25"
+expr = "v_1500 / v_60"
+expect = 0.714
+atol = 0.01
+
+[[measure]]
+case = "harmonics"
+name = "i_60"
+meas = "find vm(curr1) at=60"
+
+[[measure]]
+case = "harmonics"
+name = "i_180"
+meas = "find vm(curr1) at=180"
+
+[[measure]]
+case = "harmonics"
+name = "i_h3"
+expr = "i_180 / i_60"
+expect = 0.996
+atol = 0.01
+
+[[measure]]
+case = "harmonics"
+name = "i_420"
+meas = "find vm(curr1) at=420"
+
+[[measure]]
+case = "harmonics"
+name = "i_h7"
+expr = "i_420 / i_60"
+expect = 0.971
+atol = 0.01
+
+[[measure]]
+case = "harmonics"
+name = "i_900"
+meas = "find vm(curr1) at=900"
+
+[[measure]]
+case = "harmonics"
+name = "i_h15"
+expr = "i_900 / i_60"
+expect = 0.875
+atol = 0.01
+
+[[measure]]
+case = "harmonics"
+name = "i_1500"
+meas = "find vm(curr1) at=1500"
+
+[[measure]]
+case = "harmonics"
+name = "i_h25"
+expr = "i_1500 / i_60"
+expect = 0.714
+atol = 0.01

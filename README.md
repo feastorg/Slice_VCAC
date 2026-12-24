@@ -3,8 +3,9 @@
 A BREAD Slice that measures AC line voltage through an isolating ZMPT101K
 voltage transformer (TR1) and AC current through a ZMCT103C board-mounted
 current transformer (TR2) or an external SCT-013-000 clamp on the 3.5 mm jack
-J3. Each channel is band-pass amplified by an MCP6002 with an MCP4161 digital
-potentiometer setting the gain, and read by the Nano's analog inputs.
+J3. Each channel is amplified by an MCP6002, which passes 3.4 Hz to about 2.3 kHz,
+with an MCP4161 digital potentiometer setting the gain, and read by the Nano's
+analog inputs.
 
 **Board:** S, 70 × 100 mm, 2 layers · **MCU:** Arduino Nano ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
@@ -65,9 +66,10 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   through it. **Use double-insulated or sleeved wire there,** never bare wire or
   basic insulation alone, and tie it down so that it cannot touch J3's bare pads
   beside the hole: the ZMCT103C's datasheet gives 4500 V isolation but no
-  insulation class or approval. The SCT-013-000 clamps around an insulated
-  conductor. Its own insulation is tested at only 1000 VAC, so never put it on a
-  bare one.
+  insulation class or approval. The hole runs parallel to the front edge, so the
+  wire also comes near R9-R13, which are live and bare: keep it away from them.
+  The SCT-013-000 clamps around an insulated conductor. Its own insulation is
+  tested at only 1000 VAC, so never put it on a bare one.
 - TR1 is a Zeming ZMPT101K, tested at 4000 V, for -40 to +85 °C. **It has no
   safety approval,** and its datasheet states no insulation class, so the board's
   isolation is not certified either.
@@ -95,21 +97,30 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   and Current Sensor / SLC_VCAC / G3 r1 11-2026".
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
-- Hand parts: A1, D1, F1, J1-J3, R9-R13, R23, TR1, TR2, U3 and U5. The
-  others are JLC's, all on the back.
+- Hand parts: A1, D1, F1, J1-J3, R9-R13, R23, RB2, TR1, TR2, U3 and
+  U5. The others are JLC's, all on the back.
 - Tested: no bench records.
 - Known limits, simulated with `python3 hardware/sim/check.py` and not measured
   (MCP6002 on 5 V):
-  - The voltage channel clips above about 336 VAC at 60 Hz and 340 VAC at
-    50 Hz. With every part at its worst tolerance and a 4.9 V rail that falls
-    to 303 VAC, above 250 VAC +10% (275 VAC). These are amplifier limits; the
-    mains rating stays 250 VAC.
-  - The current channel clips above about 8.5 A through TR2, or 17 A with an
-    SCT-013-000 (7.8 A and 15 A at worst tolerances). The first stage sets
-    both limits; the gain pots follow it and cannot raise them.
-- Line to neutral, as drawn: 2.113 mm at the least (the neutral track to R13's
-  via), and 2.6 mm between J2's pads, ahead of F1. That meets the 1.5 mm for
-  category II, not the 3.0 mm for category III.
+  - The voltage channel clips above about 366 VAC, or 517 V peak. With every
+    part at its worst tolerance and a 4.9 V rail that falls to 344 VAC, 486 V
+    peak, above 250 VAC +10% (275 VAC). These are amplifier limits; the mains
+    rating stays 250 VAC.
+  - The current channel clips above 10 A RMS of a sine, or 14 A peak, through
+    TR2, and at twice that with an SCT-013-000 (20 A, 28 A peak). At worst
+    tolerances: 9.5 A, 13.4 A peak, and 19 A, 26.8 A peak. A current with sharp
+    peaks clips at a lower RMS: at a crest factor of 3, about 4.7 A through TR2. The
+    first stage sets these limits; the gain pots follow it and cannot raise them.
+  - Harmonics, against 60 Hz: 3rd 1.00, 7th 0.97, 15th 0.87, 25th 0.71.
+  - Phase between the two channels, calculated: up to 2.7 degrees at 60 Hz with
+    equal codes from 64 to 128, before calibration. I took 5% for the C0G
+    capacitors, 1% for the resistors and -30 to +10% for the 4.7 uF ones; the
+    -30% is my allowance for voltage, temperature and age.
+- Line to neutral, as drawn, on one layer: 2.113 mm at the least (the neutral
+  track to R13's via), and 2.6 mm between J2's pads, ahead of F1. That meets the
+  1.5 mm for category II, not the 3.0 mm for category III. Between J2 and TR1 the
+  fused line also crosses under the neutral track, with the 1.6 mm board between
+  them.
 - For the next revision:
   - The gain pots cannot be read back: D11 drives their shared SDI/SDO pin
     directly and D12 is not connected. Drive it from D11 through 4.7 kΩ and
@@ -130,14 +141,38 @@ back, where the silkscreen marks "THT CT" and "Ext. Jack" beside them.
 
 With J3 selected and nothing plugged in, the jack's tip switch ties the
 channel's 2.5 V bias to GND: the first stage sits at 0 V and A2 at 2.5 V, the
-same as no current. An SCT-013-000 gives 50 mA at 100 A, which puts 0.25 W in
-RB2, more than an 0805 part's usual 1/8 W; keep it below 70 A.
+same as no current. An SCT-013-000 gives 50 mA at 100 A, which puts 0.125 W in
+RB2, the full rating of a usual 0805 part. The reading clips long before that.
+
+RB2 is 49.9 ohm because the ZMCT103C's datasheet gives its 0 to 10 A range with a
+50 ohm resistor.
 
 The channel gains are set over SPI through the MCP4161 pots (100k, 257
-taps, non-volatile). Simulated at 60 Hz, A0 swings 1.14 to 3.86 V at 250 VAC
-with code 64, and 1.42 to 3.58 V at 120 VAC with code 128. Code 128 reaches
-0.24 to 4.75 V at 250 VAC and clips at 275 VAC; code 256 clips at 120 VAC.
-Gain is not proportional to the code.
+taps, non-volatile). Gain is not proportional to the code. Simulated at 60 Hz with
+100k pots:
+
+| Code | Input | Output swing |
+| --- | --- | --- |
+| 64 | 250 VAC | A0 1.51 to 3.49 V |
+| 96 | 250 VAC | A0 1.22 to 3.78 V |
+| 128 | 250 VAC | A0 0.87 to 4.13 V |
+| 192 | 120 VAC | A0 1.07 to 3.93 V |
+| 96 | 10 A in TR2 | A2 0.63 to 4.37 V |
+| 128 | 5 A in TR2 | A2 1.31 to 3.69 V |
+| 256 | 1.4 A in TR2 | A2 0.19 to 4.81 V |
+
+**Calibrate each board.** A pot may be 80k to 120k, which moves the gain by
+about +17 to -12%:
+
+1. Choose the codes first. Code 96 clips neither output at 275 VAC and 9 A with
+   every part at its worst; at code 144 both do.
+2. Wait 2 s after power-up and after every change of a code: the 4.7 uF
+   capacitors must settle first (1 s to within 6 mV, simulated).
+3. Measure the voltage and the current with a true-RMS meter on a plain resistive
+   load, such as a heater, and store one factor for each channel and code.
+4. For power, store the phase shift between the channels on the same load too.
+   The Nano samples one input after the other: at its usual ADC clock that is
+   about 0.1 ms, or 2.2 degrees at 60 Hz.
 
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (D2) with no internal pull-up, as
