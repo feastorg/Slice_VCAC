@@ -3,23 +3,23 @@
 # Mains spacing for the voltage channel's primary side: J2, fuse F1,
 # the R9-R13 divider and TR1 pins 1-2 (net class Mains, patterns
 # /Isolated AC Voltage Sensor1/AC_* and /AC_L_IN). 250 V working voltage, pollution
-# degree 2, material group III, overvoltage category III. Values from
+# degree 2, material group III, overvoltage category II. Values from
 # IEC 60664-1 as tabulated in TI SLUP421, "Demystifying clearance and
 # creepage distance for high-voltage end equipment" (2024):
-#   slide 15, Table F.1: <= 300 V line-to-neutral, OVC III -> 4.0 kV
-#   slide 16, Table F.2, PD2: 4.0 kV -> 3.0 mm, 6.0 kV -> 5.5 mm;
-#     reinforced insulation takes the next step up (6.0 kV)
+#   slide 15, Table F.1: <= 300 V line-to-neutral, OVC II -> 2.5 kV
+#   slide 16, Table F.2, PD2: 2.5 kV -> 1.5 mm, 4.0 kV -> 3.0 mm;
+#     reinforced insulation takes the next step up (4.0 kV)
 #   slide 17, Table F.4, group III, PD2: 1.25 mm at 63 V, 4.0 mm at
 #     400 V; a straight line between them gives 2.776 mm basic at
 #     250 V, x2 = 5.552 mm (5.55 mm) reinforced
-# The same figures as Slice_RLAY's mains rules.
 # The Mains net class sets 1.5 mm between the primary nets themselves
-# (functional insulation: AC_L to AC_N and across each divider
-# resistor).
+# (AC_L to AC_N and across each divider resistor). That is the basic
+# clearance for category II. Category III would ask 3.0 mm, and the board
+# has 2.113 mm from the AC_N track to R13's via: hence category II.
 
 # Mains to SELV (GND, +5V, the bus, the Nano, TR1's secondary, the
-# current channel): reinforced. 5.6 mm covers both the 5.5 mm clearance
-# and the 5.55 mm creepage.
+# current channel): reinforced. The 5.55 mm creepage governs; the clearance
+# needs 3.0 mm.
 (rule "mains to SELV clearance"
 	(condition "A.NetClass == 'Mains' && B.NetClass != 'Mains'")
 	(constraint clearance (min 5.6mm)))

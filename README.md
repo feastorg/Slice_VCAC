@@ -2,7 +2,7 @@
 
 A BREAD Slice that measures AC line voltage through an isolating ZMPT101K
 voltage transformer (TR1) and AC current through a ZMCT103C board-mounted
-current transformer (TR2) or an external SCT-013 clamp on the 3.5 mm jack
+current transformer (TR2) or an external SCT-013-000 clamp on the 3.5 mm jack
 J3. Each channel is band-pass amplified by an MCP6002 with an MCP4161 digital
 potentiometer setting the gain, and read by the Nano's analog inputs.
 
@@ -11,17 +11,17 @@ potentiometer setting the gain, and read by the Nano's analog inputs.
 
 **Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_VCAC/)
 
-**Safety:** J2 carries mains, rated up to 250 VAC line to neutral
-(overvoltage category III, pollution degree 2). Disconnect it before handling
-the board, and read [Mains hazard and rating](#mains-hazard-and-rating)
-before wiring.
+**Safety:** J2 carries mains, rated up to 250 VAC line to neutral, overvoltage
+category II, pollution degree 2. **Disconnect the mains before you slide the
+front panel off, and before handling the board.** Read
+[Mains hazard and rating](#mains-hazard-and-rating) before wiring.
 
 ## Connections
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
 | J2 | MAINS 250 VAC; N, L | mains input: **pin 1 neutral (N), pin 2 line (L)**, both marked on the silkscreen; line runs through F1 |
-| J3 | Ext. Jack (back silk) | SCT-013 current clamp, 3.5 mm jack; used only when JP1 and JP2 select it |
+| J3 | Ext. Jack (back silk) | SCT-013-000 current clamp, 3.5 mm jack; used only when JP1 and JP2 select it |
 
 J1 is the bus socket.
 
@@ -30,12 +30,24 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
 
 ## Mains hazard and rating
 
-**J2 carries mains voltage. Disconnect it before handling the board.**
+**J2 carries mains voltage.**
 
-- Rated for mains up to 250 VAC line to neutral, overvoltage category III,
-  pollution degree 2. The voltage divider R13-R9 (5 × 24.9 kOhm, 1206) feeds
-  TR1's primary about 2 mA at 250 VAC. The resistors are anti-surge parts
-  (Panasonic ERJ-P08F2492V, 0.66 W, 1000 V maximum overload).
+- **Disconnect the mains at its source before you slide the front panel off.**
+  J2 and its wires are behind it. Never re-terminate J2 in place on a live
+  supply, although other Slices allow it.
+- **The panel must need a tool to come off.** The case's standard front panel
+  slides out by hand against a spring detent. Do not connect mains to a cased
+  VCAC until its panel is fastened so that it cannot.
+- **Always fit an external fuse in J2's line:** 1 A or less, 250 VAC, breaking
+  1500 A or more. F1 on the board breaks only 35 A at 250 VAC, less than a wall
+  outlet can deliver into a short.
+- Rated for mains up to 250 VAC line to neutral, overvoltage category II (equipment
+  fed from an outlet, not wired to the building's distribution board), pollution
+  degree 2. Category III would ask 3.0 mm between line and neutral, and the board
+  has 2.1 mm.
+- The voltage divider R13-R9 (5 × 24.9 kOhm, 1206) feeds TR1's primary about 2 mA
+  at 250 VAC. The resistors are anti-surge parts (Panasonic ERJ-P08F2492V, 0.66 W,
+  1000 V maximum overload).
 - The mains side is J2, the fuse F1, R9-R13 and TR1 pins 1-2. Its
   copper is kept 5.6 mm (clearance and creepage, reinforced) from all other
   copper, measured in plan view, so also from copper on the other side of the
@@ -47,16 +59,18 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   layers. Its outline is fixed: redraw it when mains copper moves.
 - TR1 is the isolation barrier between mains and the slice's logic.
 - F1, a Littelfuse 372 (TR5) time-lag fuse, 50 mA, 250 V, breaking 35 A at
-  250 VAC (37200500431), sits in the line right after J2. It opens on a
-  line-to-neutral short on the board; one failed divider resistor only
-  raises the draw to about 2.5 mA and does not open it. Where the supply can
-  deliver more than 35 A into a fault, protect J2's feed upstream as well.
-- The current channel touches no mains copper: TR2's primary is the
-  insulated wire threaded through it, and the SCT-013 clamps around an
-  insulated conductor. The clamp's own insulation is tested at only
-  1000 VAC, so never put it on a bare one.
-- TR1 is a Zeming ZMPT101K, 4000 V isolation, for -40 to +85 °C. Its
-  datasheet states no insulation class or safety approval.
+  250 VAC (37200500431), sits in the line right after J2. It does not open for one
+  failed divider resistor, which only raises the draw to about 2.5 mA.
+- The current channel touches no mains copper: TR2's primary is the wire threaded
+  through it. **Use double-insulated or sleeved wire there,** never bare wire or
+  basic insulation alone, and tie it down so that it cannot touch J3's bare pads
+  beside the hole: the ZMCT103C's datasheet gives 4500 V isolation but no
+  insulation class or approval. The SCT-013-000 clamps around an insulated
+  conductor. Its own insulation is tested at only 1000 VAC, so never put it on a
+  bare one.
+- TR1 is a Zeming ZMPT101K, tested at 4000 V, for -40 to +85 °C. **It has no
+  safety approval,** and its datasheet states no insulation class, so the board's
+  isolation is not certified either.
 
 ## Nano pin map
 
@@ -84,7 +98,8 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
 - Hand parts: A1, D1, F1, J1-J3, R9-R13, R23, TR1, TR2, U3 and U5. The
   others are JLC's, all on the back.
 - Tested: no bench records.
-- Known limits, simulated and not measured (MCP6002 on 5 V):
+- Known limits, simulated with `python3 hardware/sim/check.py` and not measured
+  (MCP6002 on 5 V):
   - The voltage channel clips above about 336 VAC at 60 Hz and 340 VAC at
     50 Hz. With every part at its worst tolerance and a 4.9 V rail that falls
     to 303 VAC, above 250 VAC +10% (275 VAC). These are amplifier limits; the
@@ -92,16 +107,25 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   - The current channel clips above about 8.5 A through TR2, or 17 A with an
     SCT-013-000 (7.8 A and 15 A at worst tolerances). The first stage sets
     both limits; the gain pots follow it and cannot raise them.
-- Known limit, as drawn: at J2 the line and neutral pads are 2.6 mm apart,
-  ahead of F1. That is above the board's 1.5 mm rule between mains nets and
-  below the 3.0 mm basic clearance for 4 kV.
+- Line to neutral, as drawn: 2.113 mm at the least (the neutral track to R13's
+  via), and 2.6 mm between J2's pads, ahead of F1. That meets the 1.5 mm for
+  category II, not the 3.0 mm for category III.
+- For the next revision:
+  - The gain pots cannot be read back: D11 drives their shared SDI/SDO pin
+    directly and D12 is not connected. Drive it from D11 through 4.7 kΩ and
+    wire D12 straight to it.
+  - 10 µF on BIAS_1 and BIAS_2, so that supply noise does not reach the 2.5 V
+    midpoint.
 
 ## Use
 
 Select the current sensor with the three-pad solder jumpers JP1 and JP2,
-both open as supplied: bridge each one's centre pad to the pad wired to the
+both open as supplied. **Bridge them before any current flows through TR2:** until
+then its secondary has no burden, and an open current transformer makes a high
+voltage. To select, bridge each one's centre pad to the pad wired to the
 on-board ZMCT103C (TR2, pad A in the schematic), or to the pad wired to J3
-for an SCT-013 clamp (pad B). Set both the same way. The jumpers are on the
+for an SCT-013-000 clamp (pad B). Use no other SCT-013: the others have a burden
+resistor inside and give a voltage, not a current. Set both the same way. The jumpers are on the
 back, where the silkscreen marks "THT CT" and "Ext. Jack" beside them.
 
 With J3 selected and nothing plugged in, the jack's tip switch ties the

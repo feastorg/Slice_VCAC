@@ -9360,7 +9360,7 @@
 			)
 		)
 	)
-	(text "F1: Littelfuse 372 (TR5) time-lag, 50 mA, 250 V,\n35 A at 250 VAC breaking. The divider draws\n2.0 mA at 250 VAC. F1 opens on a line-to-neutral\nshort on the board; one shorted resistor does not\nopen it (2.5 mA)."
+	(text "F1: Littelfuse 372 (TR5) time-lag, 50 mA, 250 V,\n35 A at 250 VAC breaking. The divider draws\n2.0 mA at 250 VAC. F1 opens on a line-to-neutral\nshort on the board; one shorted resistor does not\nopen it (2.5 mA).\nAlways fit an external fuse: 1 A or less, 250 VAC,\n1500 A breaking.\nRated 250 VAC, overvoltage category II, pollution\ndegree 2. TR1 and TR2 have no safety approval."
 		(exclude_from_sim no)
 		(at 142.24 86.36 0)
 		(effects
