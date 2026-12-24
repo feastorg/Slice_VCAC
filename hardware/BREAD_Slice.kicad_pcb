@@ -5577,7 +5577,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15n 50V X7R"
+		(property "Value" "1n 50V C0G"
 			(at 0 -1.68 90)
 			(layer "B.Fab")
 			(uuid "69706175-f6ea-4e6a-934e-641a0e5e9d5c")
@@ -5615,7 +5615,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB153"
+		(property "MPN" "TCC0805COG102J500BT"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -5629,7 +5629,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C107143"
+		(property "LCSC" "C376861"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -5810,7 +5810,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15n 50V X7R"
+		(property "Value" "1n 50V C0G"
 			(at 0 -1.68 90)
 			(layer "B.Fab")
 			(uuid "bdccc532-edf0-43b2-a82a-1222677c554a")
@@ -5848,7 +5848,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CC0805KRX7R9BB153"
+		(property "MPN" "TCC0805COG102J500BT"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -5862,7 +5862,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C107143"
+		(property "LCSC" "C376861"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -8415,7 +8415,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "470n 25V X7R"
+		(property "Value" "4.7u 16V X7R"
 			(at 0 -1.68 0)
 			(layer "B.Fab")
 			(uuid "6d19fab0-7b90-4bc5-8bc0-756fb7432605")
@@ -8453,7 +8453,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL21B474KBFNNNE"
+		(property "MPN" "CL21B475KOFNNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -8467,7 +8467,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C13967"
+		(property "LCSC" "C107365"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -9868,7 +9868,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "470n 25V X7R"
+		(property "Value" "4.7u 16V X7R"
 			(at 0 -1.68 0)
 			(layer "B.Fab")
 			(uuid "e3427427-3f25-4f3e-b894-8e5fa3f50214")
@@ -9906,7 +9906,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL21B474KBFNNNE"
+		(property "MPN" "CL21B475KOFNNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -9920,7 +9920,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C13967"
+		(property "LCSC" "C107365"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -10101,7 +10101,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "68k"
 			(at 0 -1.65 90)
 			(layer "B.Fab")
 			(uuid "96fa03df-cb02-40fa-828b-d87c12fe3335")
@@ -10139,7 +10139,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F2202T5E"
+		(property "MPN" "0805W8F6802T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -10153,7 +10153,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17560"
+		(property "LCSC" "C17801"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -11280,7 +11280,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "49.9"
 			(at 0 -1.65 90)
 			(layer "B.Fab")
 			(uuid "6485977d-4cee-4730-a09c-a8c03c9a2222")
@@ -11332,7 +11332,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TC0525B1000T5G"
+		(property "MPN" "RT0805BRD0749R9L"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -11346,7 +11346,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2988934"
+		(property "LCSC" "C865524"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -11527,7 +11527,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "30k"
 			(at 0 -1.65 0)
 			(layer "B.Fab")
 			(uuid "315f2c49-8d37-42b2-9dfe-8de92e2ce23f")
@@ -11565,7 +11565,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F2202T5E"
+		(property "MPN" "0805W8F3002T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -11579,7 +11579,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17560"
+		(property "LCSC" "C17621"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -11995,7 +11995,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "470n 25V X7R"
+		(property "Value" "4.7u 16V X7R"
 			(at 0 -1.68 0)
 			(layer "B.Fab")
 			(uuid "8b8615bc-93e8-4873-9a3c-1adda7f64c60")
@@ -12033,7 +12033,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL21B474KBFNNNE"
+		(property "MPN" "CL21B475KOFNNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -12047,7 +12047,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C13967"
+		(property "LCSC" "C107365"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -12461,7 +12461,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "68k"
 			(at 0 -1.65 90)
 			(layer "B.Fab")
 			(uuid "0994f0ee-c424-453e-9ba2-2e30340fff74")
@@ -12499,7 +12499,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1003T5E"
+		(property "MPN" "0805W8F6802T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -12513,7 +12513,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C149504"
+		(property "LCSC" "C17801"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -13579,7 +13579,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "68k"
 			(at 0 -1.65 180)
 			(layer "B.Fab")
 			(uuid "45d42d45-20a3-43f6-b539-f45b043644c2")
@@ -13617,7 +13617,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1003T5E"
+		(property "MPN" "0805W8F6802T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -13631,7 +13631,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C149504"
+		(property "LCSC" "C17801"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -14355,7 +14355,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "470n 25V X7R"
+		(property "Value" "4.7u 16V X7R"
 			(at 0 -1.68 0)
 			(layer "B.Fab")
 			(uuid "b31dbc99-7b0c-405f-933a-ac21173e67eb")
@@ -14393,7 +14393,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL21B474KBFNNNE"
+		(property "MPN" "CL21B475KOFNNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -14407,7 +14407,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C13967"
+		(property "LCSC" "C107365"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -14821,7 +14821,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "68n 50V X7R"
+		(property "Value" "1n 50V C0G"
 			(at 0 -1.68 90)
 			(layer "B.Fab")
 			(uuid "a6d22aa2-73a0-4bb4-a748-24936bb703a4")
@@ -14859,7 +14859,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TCC0805X7R683K500DT"
+		(property "MPN" "TCC0805COG102J500BT"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -14873,7 +14873,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C282779"
+		(property "LCSC" "C376861"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -15755,7 +15755,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "68n 50V X7R"
+		(property "Value" "2.2n 50V C0G"
 			(at 0 -1.68 90)
 			(layer "B.Fab")
 			(uuid "e2f714e5-a7f1-4863-a844-8cae0d4cc37f")
@@ -15793,7 +15793,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TCC0805X7R683K500DT"
+		(property "MPN" "CL21C222JBFNNNE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -15807,7 +15807,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C282779"
+		(property "LCSC" "C28260"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")

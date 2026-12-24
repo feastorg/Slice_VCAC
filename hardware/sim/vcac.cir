@@ -4,11 +4,12 @@
 .include "models/amp.lib"
 
 * Cases change these: mains volts and primary amperes (both RMS), frequency, supply and the pots' codes
-.param vac=120 iac=1 f=60 vcc=5 code=128
+* rab is the pots' end-to-end resistance: 80k to 120k (MCP4161-104, DS22059)
+.param vac=120 iac=1 f=60 vcc=5 code=128 rab=100k
 Vcc p5v 0 DC {vcc}
 
 * Mains input: F1, the divider and TR1, 1:1 in current, 110 ohm of primary (Zeming ZMPT101K)
-Vac line ac_n SIN(0 {vac * sqrt(2)} {f})
+Vac line ac_n AC 1 SIN(0 {vac * sqrt(2)} {f})
 RF1 ac_l line 6.5
 R13 ac_l ac_l1 24.9k
 R12 ac_l1 ac_l2 24.9k
@@ -31,44 +32,44 @@ R6 0 v_bias1 10k
 R2 v_bias2 p5v 10k
 R3 0 v_bias2 10k
 RB1 v_bias1 v_ct 82
-C10 v_ct v_c10 470n
+C10 v_ct v_c10 4.7u
 R8 v_c10 v_inv1 10k
-C8 v_inv1 v_pa 15n
-R7 v_inv1 v_pa 100k
+C8 v_inv1 v_pa 1n
+R7 v_inv1 v_pa 68k
 XU2A v_bias1 v_inv1 p5v 0 v_pa MCP6002_HALF
 XU3 v_pa v_pw 0 POT
-C17 v_pw v_c17 470n
+C17 v_pw v_c17 4.7u
 R4 v_c17 v_inv2 10k
-C6 v_inv2 volt1 15n
-R1 v_inv2 volt1 100k
+C6 v_inv2 volt1 1n
+R1 v_inv2 volt1 68k
 XU2B v_bias2 v_inv2 p5v 0 volt1 MCP6002_HALF
 
 * Current channel, JP1 and JP2 set to TR2: 1000:1 (Zeming ZMCT103C). An SCT-013-000 is 2000:1, so it
 * reads as half the current.
-Is ct_a ct_b SIN(0 {iac * sqrt(2) / 1000} {f})
+Is ct_a ct_b AC 1m SIN(0 {iac * sqrt(2) / 1000} {f})
 RJP1 ct_a i_bias1 1m
 RJP2 ct_b i_ct 1m
 R18 i_bias1 p5v 10k
 R19 0 i_bias1 10k
 R15 i_bias2 p5v 10k
 R16 0 i_bias2 10k
-RB2 i_bias1 i_ct 100
-C16 i_ct i_c16 470n
+RB2 i_bias1 i_ct 49.9
+C16 i_ct i_c16 4.7u
 R21 i_c16 i_inv1 10k
-C14 i_inv1 i_pa 68n
-R20 i_inv1 i_pa 22k
+C14 i_inv1 i_pa 2.2n
+R20 i_inv1 i_pa 30k
 XU4A i_bias1 i_inv1 p5v 0 i_pa MCP6002_HALF
 XU5 i_pa i_pw 0 POT
-C13 i_pw i_c13 470n
+C13 i_pw i_c13 4.7u
 R17 i_c13 i_inv2 10k
-C12 i_inv2 curr1 68n
-R14 i_inv2 curr1 22k
+C12 i_inv2 curr1 1n
+R14 i_inv2 curr1 68k
 XU4B i_bias2 i_inv2 p5v 0 curr1 MCP6002_HALF
 
 * MCP4161-104: 100 kohm, 257 taps, 75 ohm of wiper. Code 256 is the A end.
 .subckt POT a w b
-Rwa a wi {100k * (256 - code) / 256 + 0.01}
-Rwb wi b {100k * code / 256 + 0.01}
+Rwa a wi {rab * (256 - code) / 256 + 0.01}
+Rwb wi b {rab * code / 256 + 0.01}
 Rw wi w 75
 Ca a 0 75p
 Cw w 0 120p

@@ -2318,7 +2318,7 @@
 		)
 		(uuid "ff3893c7-c33d-4f95-8d56-4d5c88c6be5d")
 	)
-	(text "-ZMCT103C: 0 to 10A maps 0 to 10mA w/ \n  100ohm burden resistor results in 0 to 1000mV\n-ZMCT103D: results in 0 to 375mV.\n-SCT-013-000: 0 to 100A maps to 0 to 50mA w/ \n  100ohm burden resistor results in 0 to 5000mV\n-SCT-013-xxx: (except xxx=000) result in 0 to 1000mV"
+	(text "-ZMCT103C: 0 to 10A maps 0 to 10mA w/ \n  49.9ohm burden resistor results in 0 to 499mV\n-ZMCT103D: results in 0 to 250mV.\n-SCT-013-000: 0 to 100A maps to 0 to 50mA w/ \n  49.9ohm burden resistor results in 0 to 2495mV\n-SCT-013-xxx: (except xxx=000) result in 0 to 1000mV"
 		(exclude_from_sim no)
 		(at 259.334 66.04 0)
 		(effects
@@ -2363,7 +2363,7 @@
 		)
 		(uuid "2e2a6f1c-a6da-400b-9fac-06e9ba4d926c")
 	)
-	(text "fc_l = 1/(2*PI*10kOhm*0.47uF) \nfc_l = 1/[2*PI*10*(10^3)0.47*(10^-6)] \nfc_l = 33.86Hz"
+	(text "fc_l = 1/(2*PI*10kOhm*4.7uF) \nfc_l = 3.4Hz: low, to keep\nthe phase at 60Hz steady"
 		(exclude_from_sim no)
 		(at 178.562 68.834 0)
 		(effects
@@ -2387,7 +2387,7 @@
 		)
 		(uuid "64935ffb-e266-474d-84e0-45308d1aa325")
 	)
-	(text "*NOTE: with 100ohm burden and the 5k bias source this stage's 60Hz\ngain is 2.0. It clips above 8.5A through TR2 (17A with an\nSCT-013-000), simulated with the MCP6002 on 5V."
+	(text "*NOTE: RB2: the ZMCT103C datasheet gives 0-10A at 50ohm.\nGain 3.5, clips above 10A RMS, 14A peak, through TR2\n(20A, 28A with an SCT-013-000), simulated on 5V."
 		(exclude_from_sim no)
 		(at 261.62 73.152 0)
 		(effects
@@ -2517,7 +2517,7 @@
 		)
 		(uuid "b640baa2-a39e-40e3-a2f6-df390526cf22")
 	)
-	(text "Av = -Rf / Ri\nAv = -22/10\nAv = -2.2 V/V\n\nfc = sqrt((33.86)*106.4)\nfc = 60.02 Hz"
+	(text "Av = -(Rf + 5k of bias) / Ri\nAv = -(30 + 5)/10\nAv = -3.5 V/V\n\nPasses 3.4Hz to 2.4kHz\n(mains and its harmonics)"
 		(exclude_from_sim no)
 		(at 145.288 105.156 0)
 		(effects
@@ -2566,7 +2566,7 @@
 		)
 		(uuid "e439f2e9-cb31-4923-ba09-58d31841e4f0")
 	)
-	(text "fc_h = 1/(2*PI*22kOhm*68nF) \nfc_h = 1/(2*PI*22*(10^3)*68*(10^-9)) \nfc_h = 106.4Hz"
+	(text "fc_h = 1/(2*PI*30kOhm*2.2nF) \nfc_h = 1/(2*PI*30*(10^3)*2.2*(10^-9)) \nfc_h = 2.4kHz"
 		(exclude_from_sim no)
 		(at 157.226 57.658 0)
 		(effects
@@ -3990,7 +3990,7 @@
 				)
 			)
 		)
-		(property "Value" "470n 25V X7R"
+		(property "Value" "4.7u 16V X7R"
 			(at 171.45 77.216 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4033,7 +4033,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B474KBFNNNE"
+		(property "MPN" "CL21B475KOFNNNE"
 			(at 171.45 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4044,7 +4044,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13967"
+		(property "LCSC" "C107365"
 			(at 171.45 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4418,7 +4418,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "49.9"
 			(at 188.722 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4472,7 +4472,7 @@
 				)
 			)
 		)
-		(property "MPN" "TC0525B1000T5G"
+		(property "MPN" "RT0805BRD0749R9L"
 			(at 190.5 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4483,7 +4483,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2988934"
+		(property "LCSC" "C865524"
 			(at 190.5 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4655,7 +4655,7 @@
 				)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "68k"
 			(at 63.5 99.314 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4698,7 +4698,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F2202T5E"
+		(property "MPN" "0805W8F6802T5E"
 			(at 63.5 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -4709,7 +4709,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17560"
+		(property "LCSC" "C17801"
 			(at 63.5 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -5255,7 +5255,7 @@
 				)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "30k"
 			(at 137.16 62.484 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5298,7 +5298,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F2202T5E"
+		(property "MPN" "0805W8F3002T5E"
 			(at 137.16 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5309,7 +5309,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17560"
+		(property "LCSC" "C17621"
 			(at 137.16 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5790,7 +5790,7 @@
 				)
 			)
 		)
-		(property "Value" "68n 50V X7R"
+		(property "Value" "2.2n 50V C0G"
 			(at 137.16 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5833,7 +5833,7 @@
 				)
 			)
 		)
-		(property "MPN" "TCC0805X7R683K500DT"
+		(property "MPN" "CL21C222JBFNNNE"
 			(at 137.16 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -5844,7 +5844,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C282779"
+		(property "LCSC" "C28260"
 			(at 137.16 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -6321,7 +6321,7 @@
 				)
 			)
 		)
-		(property "Value" "470n 25V X7R"
+		(property "Value" "4.7u 16V X7R"
 			(at 97.79 73.406 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6364,7 +6364,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B474KBFNNNE"
+		(property "MPN" "CL21B475KOFNNNE"
 			(at 97.79 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6375,7 +6375,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13967"
+		(property "LCSC" "C107365"
 			(at 97.79 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6423,7 +6423,7 @@
 				)
 			)
 		)
-		(property "Value" "68n 50V X7R"
+		(property "Value" "1n 50V C0G"
 			(at 63.5 87.63 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6466,7 +6466,7 @@
 				)
 			)
 		)
-		(property "MPN" "TCC0805X7R683K500DT"
+		(property "MPN" "TCC0805COG102J500BT"
 			(at 63.5 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -6477,7 +6477,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C282779"
+		(property "LCSC" "C376861"
 			(at 63.5 91.44 0)
 			(hide yes)
 			(show_name no)
