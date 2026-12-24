@@ -78,7 +78,7 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | ESTOP_IN | E-stop input, LOW = stop; bus pin 6 through R23 (1k), with R22 (100k) to GND, the buffer U6 and R26 (1k) |
+| D2 | ESTOP_IN | E-stop input, LOW = stop, through the buffer U6 |
 | D3 | INT | bus pin 7 |
 | D4 | SYNC | bus pin 8 |
 | D5 | LED | WS2812B status LED |
