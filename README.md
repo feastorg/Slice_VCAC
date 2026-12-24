@@ -33,7 +33,7 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
 **J2 carries mains voltage.**
 
 - **Disconnect the mains at its source before you slide the front panel off.**
-  J2's screws and wires are behind it. Never re-terminate J2 in place on a live
+  J2 and its wires are behind it. Never re-terminate J2 in place on a live
   supply, although other Slices allow it.
 - **The panel must need a tool to come off.** The case's standard front panel
   slides out by hand against a spring detent. Do not connect mains to a cased
@@ -63,7 +63,8 @@ J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
   failed divider resistor, which only raises the draw to about 2.5 mA.
 - The current channel touches no mains copper: TR2's primary is the wire threaded
   through it. **Use double-insulated or sleeved wire there,** never bare wire or
-  basic insulation alone: the ZMCT103C's datasheet gives 4500 V isolation but no
+  basic insulation alone, and tie it down so that it cannot touch J3's bare pads
+  beside the hole: the ZMCT103C's datasheet gives 4500 V isolation but no
   insulation class or approval. The SCT-013-000 clamps around an insulated
   conductor. Its own insulation is tested at only 1000 VAC, so never put it on a
   bare one.
