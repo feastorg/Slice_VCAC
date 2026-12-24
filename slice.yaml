@@ -26,6 +26,9 @@ hardware:
   core: v1
   heights:
     J2: 13.5
+    F1: 8.0
+    TR1: 19.0
+    TR2: 19.4
 interfaces:
   host:
     address_default: null
