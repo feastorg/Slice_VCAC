@@ -2,7 +2,7 @@
 schema_version: '2.3'
 id: slice-vcac
 name: AC Voltage and Current Sensor
-summary: Isolated AC voltage (ZMPT101K) and non-invasive current (SCT-013) measurement slice.
+summary: Isolated AC voltage (ZMPT101K) and non-invasive current (ZMCT103C or SCT-013-000) measurement slice.
 category: sensing
 status: development
 hardware:
@@ -16,7 +16,7 @@ hardware:
     pattern: slice-S-v0
   exceptions:
   - item: zones.front_io:J2
-    reason: the mains terminal's pads end 5.8 mm behind the front edge to hold the 5.6 mm mains-to-edge rule, so its 11.4 mm deep body reaches 7.1 mm past the opening; its wires still leave at the front
+    reason: the mains terminal's pads end 5.8 mm behind the front edge to hold the 5.6 mm mains-to-edge rule, so its 14.4 mm deep body reaches 6.6 mm past the opening; its wires still leave at the front
     issue: 3
   - item: zones.front_io:J3
     reason: the 3.5 mm jack's plug passes the front panel; front-panel.md lists it

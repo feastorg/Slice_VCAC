@@ -133,6 +133,342 @@
 			(outputdirectory "Gerbers/")
 		)
 	)
+	(footprint "Symbol:Symbol_HighVoltage_Triangle_6x6mm_SilkScreen"
+		(layer "F.Cu")
+		(uuid "a81b2598-a422-4ba5-b833-f286b577c6d6")
+		(at 188.6 70.8)
+		(descr "High voltage symbol, in triangle, 6x6mm, silk screen")
+		(tags "warning triangle")
+		(property "Reference" "SYM1"
+			(at 0 -0.5 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f4128768-3077-4874-8a1f-6911bc1ff3b3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Value" "Symbol_HighVoltage_Triangle_6x6mm_SilkScreen"
+			(at 0.47 4.37 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd503a51-7d07-40e2-a5aa-44bb21f09895")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d452f11-b2c6-486f-9abc-32664ff61d34")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9af32084-6fba-4b13-b48c-e4aa40be836c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2.97 2.21)
+			(end 0.03 -2.99)
+			(stroke
+				(width 0.4)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "7b1088a8-873e-4258-a3dc-c340a95f91b2")
+		)
+		(fp_line
+			(start -2.426839 2.174632)
+			(end -2.693161 1.765368)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "eb22837d-c9c8-42b6-a6b1-d95e1a1e0dc9")
+		)
+		(fp_line
+			(start -0.25 -0.36)
+			(end -0.05 -0.18)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "4279e887-9d62-49ac-9c48-319f8f7e6410")
+		)
+		(fp_line
+			(start -0.23 0.97)
+			(end 0.24 1.07)
+			(stroke
+				(width 0.1016)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "92c87e1c-5e08-41d1-92c1-001ea46feb7b")
+		)
+		(fp_line
+			(start -0.105 -0.095)
+			(end 0.145 0.075)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6fef72b7-21e8-4d09-8175-4b0d1846895a")
+		)
+		(fp_line
+			(start -0.095 -2.53)
+			(end 0.155 -2.53)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "bf62832e-8594-489d-affb-54d4963e5ceb")
+		)
+		(fp_line
+			(start 0.03 -2.99)
+			(end 3.03 2.21)
+			(stroke
+				(width 0.4)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d8dc15a0-bc5e-4fc2-b438-8002225cb85d")
+		)
+		(fp_line
+			(start 2.496839 2.174632)
+			(end 2.763161 1.765368)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f1cdd15d-02ea-4c07-8fe7-9f63b8a0051d")
+		)
+		(fp_line
+			(start 3.03 2.21)
+			(end -2.97 2.21)
+			(stroke
+				(width 0.4)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "798e2c57-df02-41ac-b065-0d9e34e1afca")
+		)
+		(fp_poly
+			(pts
+				(xy -0.291167 -0.106) (xy 0.5555 -0.561083) (xy 0.07925 1.174583) (xy 0.322667 1.026417) (xy -0.11125 1.672)
+				(xy -0.27 0.91) (xy -0.100667 1.142834) (xy 0.100417 -0.116583) (xy -0.7145 0.317334) (xy -0.185334 -1.555916)
+				(xy 0.33325 -1.555916)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "4be30d59-f628-4a67-92be-950659399f24")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Symbol:Symbol_HighVoltage_Triangle_8x7mm_SilkScreen"
+		(layer "B.Cu")
+		(uuid "f1b75b0b-6772-4634-840b-89caf872aae1")
+		(at 176.9 46.4 180)
+		(descr "High voltage symbol, in triangle, 8x7mm, silk screen")
+		(tags "warning triangle")
+		(property "Reference" "SYM2"
+			(at 0 0.5 180)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "2835f947-deeb-4505-8e7c-558ba3d761af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "Symbol_HighVoltage_Triangle_8x7mm_SilkScreen"
+			(at -1.51 -0.57 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f361e778-6572-4925-96af-d26b97777525")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 -0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "85629646-f26e-48f8-a62b-db020d4299aa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 -0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "69775f69-1501-4a75-a004-cb04515c1765")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -3.98 -2.79)
+			(end 0.02 4.13)
+			(stroke
+				(width 0.381)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "592a03ab-1cb0-4494-8e63-302f06933347")
+		)
+		(fp_line
+			(start -3.49 -2.77)
+			(end -3.756322 -2.36074)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "c4121844-7946-4c72-bbc8-3c574d0dbc61")
+		)
+		(fp_line
+			(start -0.43 0.455)
+			(end -0.22 0.23)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "06fb421a-072e-450a-b836-cdf27a2c2cbc")
+		)
+		(fp_line
+			(start -0.32 -1.425)
+			(end 0.19 -1.515)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "13a4c961-45d2-43b2-b1d0-dea62a25fafa")
+		)
+		(fp_line
+			(start -0.13 3.71)
+			(end 0.18 3.71)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "7e9784d4-9935-4787-a05f-bb5e5a737fd1")
+		)
+		(fp_line
+			(start -0.112899 0.190901)
+			(end 0.132899 -0.010901)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "32255dfc-e669-432f-94aa-fdadb21b949d")
+		)
+		(fp_line
+			(start 0.02 4.13)
+			(end 4.02 -2.79)
+			(stroke
+				(width 0.381)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "06fc80fa-f4dc-4ed3-8b60-2910484ec8b6")
+		)
+		(fp_line
+			(start 3.53 -2.77)
+			(end 3.796322 -2.36074)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "63bd2a03-8f37-426d-a952-4fe543c5d735")
+		)
+		(fp_line
+			(start 4.014224 -2.78001)
+			(end -3.97 -2.78)
+			(stroke
+				(width 0.4)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "01c57924-0542-494a-b85d-e8b91581b850")
+		)
+		(fp_poly
+			(pts
+				(xy -0.48 0.17) (xy 0.684167 0.79574) (xy 0.029323 -1.5908) (xy 0.364021 -1.38707) (xy -0.232615 -2.27475)
+				(xy -0.450896 -1.227) (xy -0.218062 -1.54715) (xy 0.058427 0.184552) (xy -1.062083 -0.412083) (xy -0.334479 2.16364)
+				(xy 0.378573 2.16364)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "ebcc6949-d960-45de-9b62-c299a768c0aa")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "MountingHole:MountingHole_5mm"
 		(locked yes)
 		(layer "F.Cu")
@@ -16913,6 +17249,86 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "4260f0a8-ef1b-41f3-bf98-9e2ac46a984a")
+	)
+	(gr_text "OVC II, PD2"
+		(at 179.6 80 0)
+		(layer "F.SilkS")
+		(uuid "5b509d97-f4e3-4f4f-a151-5845b7431cb1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "DISCONNECT MAINS BEFORE OPENING"
+		(at 178 82 0)
+		(layer "F.SilkS")
+		(uuid "dbdf9faf-0ede-4035-bdcf-b902e42feb11")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "TR2: INSULATED WIRE ONLY"
+		(at 181 84 0)
+		(layer "F.SilkS")
+		(uuid "410dae40-8b58-4743-bacc-c4b429487d3f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "T50mA 250V"
+		(at 169.8 46.7 0)
+		(layer "F.SilkS")
+		(uuid "d62371a9-1bd7-44ad-b8c2-a268024ee6f2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "DANGER 250 VAC"
+		(at 153.1 44 0)
+		(layer "B.SilkS")
+		(uuid "64b71f06-2b82-48ef-8e9f-105f8913fd93")
+		(effects
+			(font
+				(size 2.0 2.0)
+				(thickness 0.3)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "DISCONNECT MAINS"
+		(at 153.1 47 0)
+		(layer "B.SilkS")
+		(uuid "1c03f4d5-abe7-45dc-b31e-1448ecabdd82")
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.24)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "BEFORE OPENING"
+		(at 153.1 49.4 0)
+		(layer "B.SilkS")
+		(uuid "cc7a31d5-7f84-41e8-9642-c0a177c320a4")
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.24)
+			)
+			(justify mirror)
+		)
 	)
 	(gr_text "INT"
 		(at 129.591428 93.572 0)
