@@ -1,0 +1,76 @@
+* VCAC: both sensor channels, from the mains terminal and the current transformer to the Nano's A0 and A2.
+* Read by check.py, which adds the analysis and compares the parts with the schematic.
+* R and C lines give their nodes in the order of the part's pins 1 and 2.
+.include "models/amp.lib"
+
+* Cases change these: mains volts and primary amperes (both RMS), frequency, supply and the pots' codes
+.param vac=120 iac=1 f=60 vcc=5 code=128
+Vcc p5v 0 DC {vcc}
+
+* Mains input: F1, the divider and TR1, 1:1 in current, 110 ohm of primary (Zeming ZMPT101K)
+Vac line ac_n SIN(0 {vac * sqrt(2)} {f})
+RF1 ac_l line 6.5
+R13 ac_l ac_l1 24.9k
+R12 ac_l1 ac_l2 24.9k
+R11 ac_l2 ac_l3 24.9k
+R10 ac_l3 ac_l4 24.9k
+R9 ac_l4 ac_l5 24.9k
+XTR1 ac_l5 ac_n v_bias1 v_ct CT1
+.subckt CT1 p1 p2 s1 s2
+Rp p1 pm 110
+Vs pm p2 0
+F1 s1 s2 Vs 1
+.ends
+
+* Neutral and GND share a reference here only so that the simulation has one
+Vn ac_n 0 DC 0
+
+* Voltage channel
+R5 v_bias1 p5v 10k
+R6 0 v_bias1 10k
+R2 v_bias2 p5v 10k
+R3 0 v_bias2 10k
+RB1 v_bias1 v_ct 82
+C10 v_ct v_c10 470n
+R8 v_c10 v_inv1 10k
+C8 v_inv1 v_pa 15n
+R7 v_inv1 v_pa 100k
+XU2A v_bias1 v_inv1 p5v 0 v_pa MCP6002_HALF
+XU3 v_pa v_pw 0 POT
+C17 v_pw v_c17 470n
+R4 v_c17 v_inv2 10k
+C6 v_inv2 volt1 15n
+R1 v_inv2 volt1 100k
+XU2B v_bias2 v_inv2 p5v 0 volt1 MCP6002_HALF
+
+* Current channel, JP1 and JP2 set to TR2: 1000:1 (Zeming ZMCT103C). An SCT-013-000 is 2000:1, so it
+* reads as half the current.
+Is ct_a ct_b SIN(0 {iac * sqrt(2) / 1000} {f})
+RJP1 ct_a i_bias1 1m
+RJP2 ct_b i_ct 1m
+R18 i_bias1 p5v 10k
+R19 0 i_bias1 10k
+R15 i_bias2 p5v 10k
+R16 0 i_bias2 10k
+RB2 i_bias1 i_ct 100
+C16 i_ct i_c16 470n
+R21 i_c16 i_inv1 10k
+C14 i_inv1 i_pa 68n
+R20 i_inv1 i_pa 22k
+XU4A i_bias1 i_inv1 p5v 0 i_pa MCP6002_HALF
+XU5 i_pa i_pw 0 POT
+C13 i_pw i_c13 470n
+R17 i_c13 i_inv2 10k
+C12 i_inv2 curr1 68n
+R14 i_inv2 curr1 22k
+XU4B i_bias2 i_inv2 p5v 0 curr1 MCP6002_HALF
+
+* MCP4161-104: 100 kohm, 257 taps, 75 ohm of wiper. Code 256 is the A end.
+.subckt POT a w b
+Rwa a wi {100k * (256 - code) / 256 + 0.01}
+Rwb wi b {100k * code / 256 + 0.01}
+Rw wi w 75
+Ca a 0 75p
+Cw w 0 120p
+.ends
+.options reltol=1e-4 gmin=1e-13
