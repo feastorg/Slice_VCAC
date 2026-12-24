@@ -29,6 +29,10 @@ J1 is the bus socket.
 J2 is a Phoenix Contact SPT 2,5/ 2-H-5,0 (1990973) push-in terminal, 400 V
 (III/2), 250 V (III/3).
 
+J2's holes are 1.3 mm. Phoenix asks for 1.2 mm, but at JLC's tolerance such a hole can come
+out at 1.12 mm. Phoenix's sheet gives no pin size. The 3D model draws the pin 0.8 mm square, which
+is 1.13 mm across its corners.
+
 ## Mains hazard and rating
 
 **J2 carries mains voltage.**
