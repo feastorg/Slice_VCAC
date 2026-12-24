@@ -180,8 +180,12 @@ about +17 to -12%:
    The Nano samples one input after the other: at its usual ADC clock that is
    about 0.1 ms, or 2.2 degrees at 60 Hz.
 
-Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
-(D2) with no internal pull-up, as
-[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board. Sensor datasheets and design notes are in
+Firmware: none yet (`firmware/` is a placeholder).
+
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
+Slice that drives it high keeps every Slice running. Do not run example sketches that use
+pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
+Sensor datasheets and design notes are in
 [`documentation/`](documentation/).
