@@ -189,7 +189,11 @@ The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about
 stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an unpowered Loaf: do not plug
 USB into a Slice there. Unplug it before you switch the Loaf off: other Slices may lack this protection.
 
-Firmware: none yet (`firmware/` is a placeholder).
+Firmware: `firmware/` holds a test sketch for the bench, without mains. It prints the mean and the RMS value
+at A0 and A2 and the e-stop input, and sets the gain pots; [Testing](docs/testing.md) uses it. It is not a
+mains detector, and neither the LED nor a stop says that J2 is off. It does no calibration, and it has not run
+on hardware. Never connect a computer while J2 is on the mains: only TR1 is in between, and it has no safety
+approval.
 
 **D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U6 keeps such a sketch from
 holding the other Slices at run, but this Slice would no longer see a stop. Do not run example sketches that use
