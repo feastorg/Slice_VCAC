@@ -103,7 +103,8 @@ is 1.13 mm across its corners.
   hand parts; a break-off tab sits partly in front of D1.
 - Hand parts: A1, D1, F1, J1-J3, R9-R13, TR1, TR2, U3 and U5. The
   others are JLC's, all on the back.
-- Tested: no bench records.
+- Tested: no bench records. The first power-up, without mains, is in
+  [Testing](docs/testing.md).
 - Known limits, simulated with `python3 hardware/sim/check.py` and not measured
   (MCP6002 on 5 V):
   - The voltage channel clips above about 366 VAC, or 517 V peak. With every
