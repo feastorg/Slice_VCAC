@@ -10,12 +10,23 @@ repeat it before you go on. Values marked "calculated" are mine.
 
 - **No mains on this page.** There is no case yet whose panel needs a tool, and the bare board has live
   parts on it at 250 VAC. J2 gets 12 V AC here and nothing more.
-- **Sketch:** there is no firmware yet. Steps 1 to 7 need none. Steps 8 to 11 need a short test sketch:
-  - The Nano's D7 and D8 are outputs, HIGH first; D2 is a plain input, **no pull-up**. SPI mode 0 at 1 MHz.
-    D5 drives the LED: red while D2 is LOW, else green.
-  - `v` or `c` picks the voltage pot (D7) or the current pot (D8); `6`, `1` and `2` write code 64, 128 or
-    256 to its volatile wiper (MCP4161, address 0). Every second it prints D2, and from 0.2 s of samples of
-    A0 and A2 each one's mean and AC RMS value in mV.
+- **The test sketch** is in `firmware/`, for steps 7 to 11. Load it from the repo's root:
+  `pio run -d firmware -t upload`, then `pio device monitor -d firmware`, 115200 baud. It has not run on a
+  board. **It is no mains detector:** a broken transformer, amplifier or pot also reads `rms 0`. Its values
+  never show that the board is safe to touch.
+  - Once a second it prints a line such as `D2=0 A0 mean 2500 rms 55 mV, A2 mean 2500 rms 2 mV, pot v 128
+    (not a mains detector)`: D2, where 0 is stop, and from 0.2 s of readings the mean and the AC RMS value
+    at A0 (voltage) and at A2 (current). These are the millivolts at the Nano's pins, for a +5V of 5.0 V.
+    On USB alone they can be up to 16 % too high. `CLIPS` after a value: that pin came to 0 V or +5V, and
+    the RMS value is wrong. Without it the value can still be wrong: the first stage clips above 10 A.
+  - Single characters: `v` or `c` picks the voltage pot (U3) or the current pot (U5); `6`, `1` and `2` send
+    it code 64, 128 or 256. The end of the line names the pot and the last code sent, `?` for none yet. The
+    pots cannot be read back, so the code there does not prove that the pot took it: the RMS value does.
+  - D1 is blue for a second after a reset, then red while D2 is 0 and green while it is 1. **Without the
+    stop lead `D2=0` and red are right.** **Neither the colour nor `D2` says anything about the mains:** a
+    stop does not switch J2 off. Opening the monitor usually resets the Nano. The pots keep their codes
+    then, until +5V goes off.
+  - On the desk, with the Nano alone, every input is open, so any values are right.
 - **You need** a 5 V Nano, and two 1 × 15 sockets for it, soldered in its place; a 12 V bench supply with a
   current limit and an output switch; a meter that reads AC millivolts and AC amperes; an oscilloscope; a
   **12 V AC plug-in adapter, 1 A** (its label says "output 12 V AC" or "12 V ~", from a shop, with an
@@ -94,11 +105,12 @@ The pots are delivered at code 128, so no sketch is needed. The meter stays on A
 
 ## USB and 12 V together
 
-7. Put the Nano in, its USB socket over the word "USB". Load the test sketch, the 12 V off: +5V reads 4.3 to
-   5.0 V. 12 V limit 0.3 A. Oscilloscope on +5V, single shot, trigger at 5.3 V. Switch the 12 V on with USB
-   in: the peak stays under 5.5 V, and +5V then reads 4.9 to 5.1 V. This once: normally the 12 V comes
-   first. Switch the 12 V off, wait 10 s, and repeat with the trigger halfway between the two readings of
-   +5V: it must fire, or the first result proves nothing. Take the oscilloscope off.
+7. Put the Nano in, its USB socket over the word "USB". Load the test sketch, the 12 V off: +5V reads 4.3
+   to 5.0 V, the LED is red, and a line comes every second. 12 V limit 0.3 A. Oscilloscope on +5V, single
+   shot, trigger at 5.3 V. Switch the 12 V on with USB in: the peak stays under 5.5 V, and +5V then reads
+   4.9 to 5.1 V. This once: normally the 12 V comes first. Switch the 12 V off, wait 10 s, and repeat with
+   the trigger halfway between the two readings of +5V: it must fire, or the first result proves nothing.
+   Take the oscilloscope off.
    - Above 5.5 V: check R24 and R25, and until then never have USB and 12 V on together.
 
 ## The gain pots and the e-stop, with the sketch
@@ -120,9 +132,9 @@ From here on: 12 V on first, then USB, then the adapter. Wait 2 s after each cha
     - LED dark: check D1. Always red: J1 pin 6 should read about 5 V. Check R23, U6 and R26. Always green:
       U6, R22.
     - In both cases switch off, and take the stop lead and the 12 V supply's wires off.
-11. **In the Loaf.** J2 empty. Seat the Slice with the Loaf off, no other Slice in it, and its stop pressed.
-    Loaf on, then USB: red. Release the stop: green, and A0 and A2 have a mean of half of +5V. Then USB out
-    first, and the Loaf off.
+11. **In the Loaf.** J2 empty. Seat the Slice with the Loaf off, no other Slice in it, and its stop
+    pressed. Loaf on, then USB: red. Release the stop: green, and A0 and A2 have a mean of 2400 to 2600
+    mV. Then USB out first, and the Loaf off.
 
 **This page never releases the board for mains, and neither does this list.** Some of what is missing:
 
