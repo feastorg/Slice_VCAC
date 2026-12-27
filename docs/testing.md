@@ -19,11 +19,15 @@ repeat it before you go on. Values marked "calculated" are mine.
 - **You need** a 5 V Nano, and two 1 × 15 sockets for it, soldered in its place; a 12 V bench supply with a
   current limit and an output switch; a meter that reads AC millivolts and AC amperes; an oscilloscope; a
   **12 V AC plug-in adapter, 1 A** (its label says "output 12 V AC" or "12 V ~", from a shop, with an
-  approval mark): the board measures AC, and a bench supply gives none; three resistors of 8.2 Ω, 50 W, on a
-  metal plate, as for the Loaf; 2 m of thin insulated wire; the **stop lead**, a wire with 1 kΩ and a switch
-  in it; and at the end a Loaf with its e-stop wired.
-- **What can hurt:** nothing protects against reversed polarity on J1. The three resistors get hot. This
-  board drives nothing, so nothing starts when the stop is released.
+  approval mark and a square inside a square, so its output is not earthed): the board measures AC, and a
+  bench supply gives none; three resistors of 8.2 Ω, 50 W, on a metal plate, as for the Loaf; 2 m of
+  insulated wire, at most 1.2 mm over its insulation; the **stop lead**, a wire with 1 kΩ and a switch in
+  it; and at the end a Loaf with its e-stop wired.
+- **What can hurt:** nothing protects against reversed polarity on J1. The three resistors get hot. **12 V
+  AC destroys the board at any point except J2, however small the current.** The adapter's wires go to J2,
+  or into the row with the three resistors and the ten turns, and nowhere else. Never leave the three
+  resistors out of that row: the turns alone short the adapter. This board drives nothing, so nothing starts
+  when the stop is released.
 - **"Switch off"** means: the AC adapter out of the wall, then USB out, then the 12 V. Wait until +5V reads
   under 1 V.
 - **If something smokes or gets hot: the 12 V first, at the supply's output switch, the AC adapter, then
@@ -70,16 +74,19 @@ beside the plus, is the bus clock: 12 V must not touch it.
 
 The pots are delivered at code 128, so no sketch is needed. The meter stays on AC volts.
 
-5. **Voltage.** Switch off. The adapter's two wires to J2 `L` and `N`: it has no plus and minus. The 12 V
-   on, then the adapter in the wall. Measure the AC volts across J2, often 12 to 15 V, then the AC
-   millivolts at A0 (12th hole) to GND: 3.9 to 5.6 mV for each volt at J2, so about 55 mV at 12 V
-   (calculated). Unplug the adapter: under 3 mV.
+5. **Voltage.** Switch off. **First the adapter alone:** its two bare ends apart and held by nothing you
+   touch, the meter's leads clipped to them, then the adapter in the wall. 11 to 20 V AC: right, take it out
+   of the wall again. Anything else: out of the wall at once, and do not use it.
+   - The adapter's two wires to J2 `L` and `N`: it has no plus and minus. The 12 V on, then the adapter in
+     the wall. Measure the AC volts across J2, often 12 to 15 V, then the AC millivolts at A0 (12th hole) to
+     GND: 3.9 to 5.6 mV for each volt at J2, so about 55 mV at 12 V (calculated). Unplug the adapter: under
+     3 mV.
    - Nothing: RB1, TR1 or U2. Far too much, or the same without the adapter: U2 swings by itself. Look with
      the oscilloscope.
-6. **Current.** Switch off, and take the adapter's wires off J2. Wind 10 turns of the thin insulated wire
-   through TR2's hole, and tie them so that they do not touch J3's bare pads. In a row: adapter, 8.2 Ω, 8.2
-   Ω, 8.2 Ω, the 10 turns, meter on AC amperes, adapter. The 12 V on, then the adapter: about 0.5 A. Ten
-   turns make that 5 A for TR2.
+6. **Current.** Switch off, and take the adapter's wires off J2. Wind 10 turns of the insulated wire through
+   TR2's hole, and tie them so that they do not touch J3's bare pads. In a row: adapter, 8.2 Ω, 8.2 Ω, 8.2
+   Ω, the 10 turns, meter on AC amperes, adapter. The 12 V on, then the adapter: about 0.5 A. Ten turns make
+   that 5 A for TR2.
    - Adapter out, a wire in the meter's place, the meter back on AC volts. Adapter in: A2 (10th hole) reads
      1.45 to 2.0 V for each ampere you measured, so about 0.85 V at 0.5 A (calculated). The resistors take 2
      W each.
@@ -117,11 +124,12 @@ From here on: 12 V on first, then USB, then the adapter. Wait 2 s after each cha
     Loaf on, then USB: red. Release the stop: green, and A0 and A2 have a mean of half of +5V. Then USB out
     first, and the Loaf off.
 
-**A board that passes this page is still not ready for mains.** Before that:
+**This page never releases the board for mains, and neither does this list.** Some of what is missing:
 
 - the panel must need a tool to come off, and an external fuse must sit in the line (README, [Mains hazard
   and rating](../README.md#mains-hazard-and-rating));
-- the insulation is not tested here: a meter works at a few volts, and TR1 has no safety approval;
+- the insulation is not tested here: a meter works at a few volts, and TR1 has no safety approval, so I
+  cannot show that it holds;
 - the channels need their calibration on a plain resistive load (README, [Use](../README.md#use)).
 
 Also not tested: an SCT-013-000 on J3, INT, SYNC and I2C.
@@ -134,6 +142,7 @@ Also not tested: an SCT-013-000 on J3, INT, SYNC and I2C.
 | 2: `L` to `N` / each to GND | 123 to 127 kΩ / open | | |
 | 3: RB2, before / after | 49 to 51 Ω / clearly less | | |
 | 4: +5V comes, reads, goes | 7.1 to 8.1 V, 4.9 to 5.1 V, 6.1 to 7.4 V | | |
+| 5: the adapter alone | 11 to 20 V AC | | |
 | 5: A0 for each volt at J2 | 3.9 to 5.6 mV | | |
 | 6: A2 for each ampere, ten turns | 1.45 to 2.0 V | | |
 | 7: peak on +5V | under 5.5 V | | |
